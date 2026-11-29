@@ -6,9 +6,10 @@
     <meta name="color-scheme" content="dark">
     <title>Folha de Ponto Mensal - Vipol</title>
     
-    <!-- Scripts do Firebase (SDK v9 via compat - Apenas Firestore necessário) -->
+    <!-- Scripts do Firebase (SDK v9 via compat) -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
 
     <style>
         :root { color-scheme: dark; }
@@ -17,7 +18,7 @@
             color: #e2e8f0 !important;
             font-family: Arial, sans-serif;
             margin: 0; padding: 10px;
-            padding-bottom: 270px;
+            padding-bottom: 360px;
             box-sizing: border-box;
             -webkit-text-size-adjust: 100%;
         }
@@ -50,23 +51,48 @@
         .info-campo { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: bold; color: #94a3b8 !important; }
         .info-campo span { white-space: nowrap; }
         .info-campo input { flex: 1; border: none; background: transparent !important; font-size: 13px; font-weight: bold; color: #ffffff !important; outline: none; padding: 1px 2px; }
-        .info-campo input.editavel-perfil { background: #121214 !important; border: 1px solid #2d2d34; border-radius: 6px; padding: 3px 8px; width: 55px; flex: none; text-align: center; font-size: 13px; color: #ffffff !important; }
+        .info-campo input.editavel-perfil, .info-campo select.editavel-perfil {
+            background: #121214 !important; border: 1px solid #2d2d34; border-radius: 6px;
+            padding: 4px 8px; font-size: 13px; font-weight: bold; color: #ffffff !important; outline: none;
+        }
+        .info-campo input.editavel-perfil.curto { width: 58px; flex: none; text-align: center; }
+        .info-campo input.editavel-perfil.salario-input { width: 120px; flex: none; text-align: right; color: #22c55e !important; }
         .btn-logout { background: transparent; color: #f87171; border: 1px solid #7f1d1d; padding: 2px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; cursor: pointer; text-transform: uppercase; margin-left: auto; }
 
         .lista-pontos { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 480px; margin: 0 auto; }
         .card-dia { background: #18181c !important; border-radius: 10px; padding: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); border: 1px solid #2d2d34; }
         .card-dia.hoje-destaque { border-color: #3b82f6 !important; box-shadow: 0 0 15px rgba(59, 130, 246, 0.3); }
-        .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #232329; padding-bottom: 6px; margin-bottom: 8px; }
-        .dia-badge { background: #1a365d !important; color: #ffffff !important; padding: 4px 10px; border-radius: 6px; font-weight: bold; font-size: 13px; }
-        .valores-dia { display: flex; gap: 10px; font-size: 13px; font-weight: bold; }
+        .card-dia.folga-vendida-card { border-color: #eab308 !important; }
+        .card-dia.feriado-card { border-color: #38bdf8 !important; }
+        .card-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #232329; padding-bottom: 6px; margin-bottom: 8px; gap: 6px; flex-wrap: wrap; }
+        .dia-badge { background: #1a365d !important; color: #ffffff !important; padding: 4px 10px; border-radius: 6px; font-weight: bold; font-size: 12px; }
+        .valores-dia { display: flex; gap: 8px; font-size: 12px; font-weight: bold; margin-left: auto; }
         .v-extra { color: #22c55e !important; }
+        .v-folga { color: #facc15 !important; }
+        .v-feriado { color: #38bdf8 !important; }
         .v-money { color: #ffffff !important; }
+
+        .barra-tipo-dia { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
+        .sel-tipo-dia {
+            width: 100%; background: #121214 !important; color: #e2e8f0 !important;
+            border: 1px solid #2d2d34; border-radius: 6px; padding: 6px 8px;
+            font-size: 11px; font-weight: bold; outline: none;
+        }
 
         .inputs-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
         .inputs-row-extra { display: grid; grid-template-columns: 1fr; gap: 6px; border-top: 1px dashed #232329; padding-top: 6px; }
         .campo { display: flex; flex-direction: column; gap: 4px; }
         .campo label { font-size: 10px; font-weight: bold; color: #71717a !important; text-transform: uppercase; text-align: center; }
         .campo input { width: 100%; padding: 8px 4px; border: 1px solid #2d2d34; border-radius: 6px; font-size: 14px; text-align: center; outline: none; background: #121214 !important; font-weight: bold; color: #ffffff !important; }
+
+        .secao-fotos { display: flex; gap: 6px; margin-top: 6px; }
+        .btn-foto { flex: 1; background: #27272a; color: #a1a1aa; border: 1px dashed #3f3f46; padding: 6px; font-size: 10px; font-weight: bold; border-radius: 6px; cursor: pointer; text-align: center; text-transform: uppercase; }
+        .btn-foto.tem-foto { background: #064e3b; color: #34d399; border-color: #059669; }
+        .preview-mini-foto { display: none; width: 100%; height: 45px; object-fit: cover; border-radius: 4px; margin-top: 4px; cursor: pointer; border: 1px solid #059669; }
+
+        .modal-foto { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.95); z-index: 99999; justify-content: center; align-items: center; flex-direction: column; padding: 15px; }
+        .modal-foto img { max-width: 100%; max-height: 80vh; border-radius: 8px; object-fit: contain; border: 2px solid #3f3f46; }
+        .btn-fechar-modal { margin-top: 15px; background: #ef4444; color: white; border: none; padding: 12px 28px; font-weight: bold; font-size: 14px; border-radius: 6px; cursor: pointer; text-transform: uppercase; }
 
         .painel-resumo { position: fixed; bottom: 0; left: 0; right: 0; background: #161619 !important; border-top: 2px solid #2d2d34; box-shadow: 0 -6px 20px rgba(0,0,0,0.6); padding: 8px; z-index: 999; }
         .resumo-conteudo { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 10px; }
@@ -87,6 +113,12 @@
         .status-nuvem { grid-column: span 3; font-size: 10px; text-align: center; color: #94a3b8; font-weight: bold; margin: 1px 0; }
         .btn-pdf-container { grid-column: span 3; }
         .btn-pdf { width: 100%; background-color: #10b981 !important; color: #ffffff !important; border: none; padding: 8px; font-size: 12px; font-weight: bold; border-radius: 6px; cursor: pointer; text-transform: uppercase; }
+
+        @media print {
+            .ocultar-no-pdf, .tela-login, .modal-foto, .btn-pdf-container, .btn-logout, .secao-fotos { display: none !important; }
+            body { padding-bottom: 10px !important; background: #ffffff !important; color: #000000 !important; }
+            .painel-resumo { position: static !important; box-shadow: none !important; border: 1px solid #ccc !important; }
+        }
     </style>
 </head>
 <body>
@@ -97,8 +129,13 @@
             <p>Identifique-se para carregar suas horas</p>
             <div class="campo-login"><label>Nome Completo</label><input type="text" id="login-nome" placeholder="Ex: Sergio Silva"></div>
             <div class="campo-login"><label>Registro (Chapa)</label><input type="number" id="login-chapa" placeholder="Ex: 12345"></div>
-            <button class="btn-acessar" onclick="realizarLogin()">Acessar Painel</button>
+            <button type="button" id="btn-acessar-painel" class="btn-acessar" onclick="realizarLogin()">Acessar Painel</button>
         </div>
+    </div>
+
+    <div id="modal-foto" class="modal-foto" onclick="fecharModalFoto()">
+        <img id="img-modal-zoom" src="" alt="Ficha ampliada">
+        <button type="button" class="btn-fechar-modal" onclick="fecharModalFoto()">Fechar</button>
     </div>
 
     <div class="topo">
@@ -123,11 +160,30 @@
             <div class="info-campo"><span>Colaborador:</span><input type="text" id="txt-nome-colaborador" readonly></div>
             <div class="info-campo">
                 <span>Registro (Chapa):</span><input type="text" id="txt-chapa-colaborador" readonly>
-                <button class="btn-logout" onclick="fazerLogout()">Trocar Usuário</button>
+                <button type="button" class="btn-logout" onclick="fazerLogout()">Trocar Usuário</button>
             </div>
-            <div class="info-campo" style="margin-top: 2px; border-top: 1px dashed #2d2d34; padding-top: 4px; display: flex; justify-content: space-between; align-items: center;">
+
+            <div class="info-campo" style="margin-top: 2px; border-top: 1px dashed #2d2d34; padding-top: 6px; justify-content: space-between;">
+                <span>Escala:</span>
+                <select id="pref-escala" class="editavel-perfil" onchange="salvarEDigitar()">
+                    <option value="6x1_720">6x1 (7h20 / div 220)</option>
+                    <option value="5x2_44h">5x2 - 44h (8h48 / div 220)</option>
+                    <option value="5x2_42h_824">5x2 - 42h (8h24 / div 210)</option>
+                    <option value="5x2_42h_800">5x2 - 42h (8h00 / div 210)</option>
+                    <option value="5x2_40h">5x2 - 40h (8h00 / div 200)</option>
+                </select>
+            </div>
+
+            <div class="info-campo" style="justify-content: space-between;">
+                <span>Salário Base (R$):</span>
+                <input type="text" inputmode="decimal" id="pref-salario" class="editavel-perfil salario-input" value="3143.00" oninput="aoEditarSalarioManual()">
+            </div>
+
+            <div class="info-campo" style="justify-content: space-between;">
                 <span>Filhos Dependentes (IR):</span>
-                <input type="number" id="pref-filhos" class="editavel-perfil" value="0" min="0" oninput="salvarEDigitar()">
+                <input type="number" id="pref-filhos" class="editavel-perfil curto" value="0" min="0" oninput="salvarEDigitar()">
+                <span>% Folga:</span>
+                <input type="number" id="pref-perc-folga" class="editavel-perfil curto" value="100" min="0" max="200" oninput="salvarEDigitar()">
             </div>
         </div>
     </div>
@@ -137,18 +193,18 @@
     <div class="painel-resumo">
         <div class="resumo-conteudo">
             <div class="resumo-item"><span>Total Mês</span><input type="text" id="total-dias-trab" readonly value="0 dias"></div>
-            <div class="resumo-item"><span>Salário Base</span><input type="text" value="R$ 3143,00" readonly></div>
-            <div class="resumo-item"><span>Vale (Dia 20)</span><input type="text" value="R$ 1258,00" readonly style="color:#f87171 !important;"></div>
+            <div class="resumo-item"><span>Salário Base</span><input type="text" id="resumo-salario-base" readonly value="R$ 3.143,00"></div>
+            <div class="resumo-item"><span>Vale (40% Dia 20)</span><input type="text" id="resumo-vale" readonly value="R$ 1.257,20" style="color:#f87171 !important;"></div>
             
             <div class="resumo-item"><span>Extras (Relógio)</span><input type="text" id="resumo-horas-banco" readonly value="0:00" style="color: #22c55e !important;"></div>
+            <div class="resumo-item"><span>Folgas / Feriados</span><input type="text" id="resumo-folgas-reais" readonly value="R$ 0,00" style="color: #facc15 !important;"></div>
             <div class="resumo-item"><span>Horas Extras (R$)</span><input type="text" id="resumo-extras-reais" readonly value="R$ 0,00" style="color: #22c55e !important;"></div>
-            <div class="resumo-item"><span>Reflexo DSR</span><input type="text" id="resumo-dsr" readonly value="R$ 0,00" style="color: #22c55e !important;"></div>
             
+            <div class="resumo-item"><span>Reflexo DSR</span><input type="text" id="resumo-dsr" readonly value="R$ 0,00" style="color: #22c55e !important;"></div>
             <div class="resumo-item"><span>Adic. Noturno</span><input type="text" id="resumo-adicional-noturno" readonly value="R$ 0,00" style="color: #22c55e !important;"></div>
             <div class="resumo-item"><span>INSS (Desconto)</span><input type="text" id="resumo-inss" readonly value="R$ 0,00" class="desconto-imposto"></div>
-            <div class="resumo-item"><span>IRRF (Desconto)</span><input type="text" id="resumo-irrf" readonly value="R$ 0,00" class="desconto-imposto"></div>
             
-            <div class="resumo-item"><span>Total Dinheiro/Pass.</span><input type="text" id="resumo-dinheiro-total" readonly value="R$ 0,00" style="color: #38bdf8 !important;"></div>
+            <div class="resumo-item"><span>IRRF (Desconto)</span><input type="text" id="resumo-irrf" readonly value="R$ 0,00" class="desconto-imposto"></div>
             <div class="resumo-item"><span>Comissão 3%</span><input type="text" id="resumo-comissao-3porcento" readonly value="R$ 0,00" style="color: #38bdf8 !important;"></div>
             <div class="resumo-item"><span>Outros Desc. (Conf/Cesta)</span><input type="text" id="input-desc-extras" class="editavel" placeholder="0.00" oninput="salvarEDigitar()"></div>
             
@@ -159,13 +215,13 @@
             
             <div class="caixa-total-final">
                 <span>TOTAL LÍQUIDO + BENEFÍCIOS:</span>
-                <span id="txt-total-final">R$ 1.781,00</span>
+                <span id="txt-total-final">R$ 0,00</span>
             </div>
             
-            <div class="status-nuvem" id="txt-status-nuvem">Conectado ao Firebase ☁️</div>
+            <div class="status-nuvem" id="txt-status-nuvem">Conectando ao Firebase ☁️</div>
             
             <div class="btn-pdf-container">
-                <button class="btn-pdf" onclick="abrirTelaImpressaoPDF()">Gerar Relatório PDF</button>
+                <button type="button" class="btn-pdf" onclick="abrirTelaImpressaoPDF()">Gerar Relatório PDF</button>
             </div>
         </div>
     </div>
@@ -180,13 +236,32 @@
         appId: "1:1001511250504:web:ea7bfab1a5f6e3c50979d0"
     };
 
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
+    let db = null;
+    let storage = null;
+
+    function inicializarFirebaseSeguro() {
+        try {
+            if (typeof firebase !== "undefined") {
+                if (!firebase.apps || firebase.apps.length === 0) {
+                    firebase.initializeApp(firebaseConfig);
+                }
+                if (typeof firebase.firestore === "function") {
+                    db = firebase.firestore();
+                }
+                if (typeof firebase.storage === "function") {
+                    storage = firebase.storage();
+                }
+            }
+        } catch (e) {
+            console.error("Erro ao iniciar Firebase:", e);
+        }
+    }
 
     let timeoutSalvar = null;
     let carregandoDados = false;
     let usuarioChapaAtivo = "";
     let usuarioNomeAtivo = "";
+    let salarioEhProprioDoMesAtual = false;
 
     const MAPEAMENTO_MESES = {
         "Janeiro": 0, "Fevereiro": 1, "Marco": 2, "Abril": 3,
@@ -197,73 +272,184 @@
     const MESES_NOMES_ARRAY = ["Janeiro", "Fevereiro", "Marco", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
     const DIAS_DA_SEMANA_NOMES = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
 
-    function irParaDiaAtual() {
-        const hoje = new Date();
-        const diaAtual = hoje.getDate();
-        const mesAtualIndex = hoje.getMonth();
-        const nomeMesAtual = MESES_NOMES_ARRAY[mesAtualIndex];
-        const selectMes = document.getElementById("sel-mes");
-        if (selectMes && selectMes.value !== nomeMesAtual) return;
+    function setStatus(msg) {
+        const el = document.getElementById('txt-status-nuvem');
+        if (el) el.innerText = msg;
+    }
 
-        setTimeout(() => {
-            const cardHoje = document.getElementById(`card-dia-${diaAtual}`);
-            if (cardHoje) {
-                cardHoje.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                cardHoje.classList.add('hoje-destaque');
-                setTimeout(() => { cardHoje.classList.remove('hoje-destaque'); }, 2500);
-            }
-        }, 300);
+    function esconderLogin() {
+        const tela = document.getElementById("tela-login");
+        if (tela) {
+            tela.style.setProperty("display", "none", "important");
+        }
+    }
+
+    function mostrarLogin() {
+        const tela = document.getElementById("tela-login");
+        if (tela) {
+            tela.style.setProperty("display", "flex", "important");
+        }
+    }
+
+    function parseMoedaInput(val) {
+        if (!val) return 0;
+        let limpa = String(val).trim().replace(/\s+/g, '');
+        if (limpa.includes(',') && limpa.includes('.')) {
+            limpa = limpa.replace(/\./g, '').replace(',', '.');
+        } else if (limpa.includes(',')) {
+            limpa = limpa.replace(',', '.');
+        }
+        let n = parseFloat(limpa);
+        return isNaN(n) ? 0 : n;
+    }
+
+    function formatarBRL(valor) {
+        return "R$ " + (parseFloat(valor) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function obterConfigEscala() {
+        const el = document.getElementById('pref-escala');
+        const modo = el ? el.value : '6x1_720';
+        if (modo === '5x2_44h') return { jornadaMin: 528, divisor: 220 };
+        if (modo === '5x2_42h_824') return { jornadaMin: 504, divisor: 210 };
+        if (modo === '5x2_42h_800') return { jornadaMin: 480, divisor: 210 };
+        if (modo === '5x2_40h') return { jornadaMin: 480, divisor: 200 };
+        return { jornadaMin: 440, divisor: 220 };
+    }
+
+    function aoEditarSalarioManual() {
+        if (!carregandoDados) {
+            salarioEhProprioDoMesAtual = true;
+        }
+        salvarEDigitar();
+    }
+
+    function irParaDiaAtual() {
+        try {
+            const hoje = new Date();
+            const diaAtual = hoje.getDate();
+            const mesAtualIndex = hoje.getMonth();
+            const nomeMesAtual = MESES_NOMES_ARRAY[mesAtualIndex];
+            const selectMes = document.getElementById("sel-mes");
+            if (selectMes && selectMes.value !== nomeMesAtual) return;
+
+            setTimeout(() => {
+                const cardHoje = document.getElementById(`card-dia-${diaAtual}`);
+                if (cardHoje) {
+                    cardHoje.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    cardHoje.classList.add('hoje-destaque');
+                    setTimeout(() => { cardHoje.classList.remove('hoje-destaque'); }, 2500);
+                }
+            }, 300);
+        } catch (e) {}
+    }
+
+    function lerStorageSeguro(chave) {
+        try {
+            return localStorage.getItem(chave);
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function gravarStorageSeguro(chave, valor) {
+        try {
+            localStorage.setItem(chave, valor);
+        } catch (e) {}
     }
 
     function verificarSessao() {
-        const chapaSalva = localStorage.getItem("vipol_chapa");
-        const nomeSalvo = localStorage.getItem("vipol_nome");
-        const mesSalvo = localStorage.getItem("vipol_mes");
+        inicializarFirebaseSeguro();
+
+        const chapaSalva = lerStorageSeguro("vipol_chapa");
+        const nomeSalvo = lerStorageSeguro("vipol_nome");
+        const mesSalvo = lerStorageSeguro("vipol_mes");
 
         if (chapaSalva && nomeSalvo) {
-            usuarioChapaAtivo = chapaSalva;
-            usuarioNomeAtivo = nomeSalvo;
-            document.getElementById("txt-nome-colaborador").value = usuarioNomeAtivo;
-            document.getElementById("txt-chapa-colaborador").value = usuarioChapaAtivo;
-            document.getElementById("tela-login").style.display = "none";
-            
-            if (mesSalvo) {
-                document.getElementById("sel-mes").value = mesSalvo;
-            } else {
-                const mesAtualNome = MESES_NOMES_ARRAY[new Date().getMonth()];
-                document.getElementById("sel-mes").value = mesAtualNome;
-                localStorage.setItem("vipol_mes", mesAtualNome);
+            usuarioChapaAtivo = String(chapaSalva).trim();
+            usuarioNomeAtivo = String(nomeSalvo).trim();
+            const elNome = document.getElementById("txt-nome-colaborador");
+            const elChapa = document.getElementById("txt-chapa-colaborador");
+            if (elNome) elNome.value = usuarioNomeAtivo;
+            if (elChapa) elChapa.value = usuarioChapaAtivo;
+
+            esconderLogin();
+
+            const elMes = document.getElementById("sel-mes");
+            if (elMes) {
+                if (mesSalvo && MAPEAMENTO_MESES[mesSalvo] !== undefined) {
+                    elMes.value = mesSalvo;
+                } else {
+                    const mesAtualNome = MESES_NOMES_ARRAY[new Date().getMonth()];
+                    elMes.value = mesAtualNome;
+                    gravarStorageSeguro("vipol_mes", mesAtualNome);
+                }
             }
+
             inicializarDias();
             carregarMes();
         } else {
-            document.getElementById("tela-login").style.display = "flex";
+            mostrarLogin();
         }
     }
 
     function realizarLogin() {
-        const nomeInput = document.getElementById("login-nome").value.trim();
-        const chapaInput = document.getElementById("login-chapa").value.trim();
-        if (!nomeInput || !chapaInput) { alert("Preencha Nome e Chapa!"); return; }
-        localStorage.setItem("vipol_chapa", chapaInput);
-        localStorage.setItem("vipol_nome", nomeInput);
-        verificarSessao();
+        inicializarFirebaseSeguro();
+
+        const nomeEl = document.getElementById("login-nome");
+        const chapaEl = document.getElementById("login-chapa");
+        const nomeInput = nomeEl ? nomeEl.value.trim() : "";
+        const chapaInput = chapaEl ? chapaEl.value.trim() : "";
+
+        if (!nomeInput || !chapaInput) {
+            alert("Preencha Nome e Chapa!");
+            return;
+        }
+
+        gravarStorageSeguro("vipol_chapa", chapaInput);
+        gravarStorageSeguro("vipol_nome", nomeInput);
+
+        usuarioChapaAtivo = chapaInput;
+        usuarioNomeAtivo = nomeInput;
+
+        const elNome = document.getElementById("txt-nome-colaborador");
+        const elChapa = document.getElementById("txt-chapa-colaborador");
+        if (elNome) elNome.value = usuarioNomeAtivo;
+        if (elChapa) elChapa.value = usuarioChapaAtivo;
+
+        esconderLogin();
+
+        const elMes = document.getElementById("sel-mes");
+        if (elMes && !lerStorageSeguro("vipol_mes")) {
+            const mesAtualNome = MESES_NOMES_ARRAY[new Date().getMonth()];
+            elMes.value = mesAtualNome;
+            gravarStorageSeguro("vipol_mes", mesAtualNome);
+        }
+
+        inicializarDias();
+        carregarMes();
     }
 
     function fazerLogout() {
-        if(confirm("Deseja desconectar?")) {
-            localStorage.clear();
-            location.reload();
+        if (confirm("Deseja desconectar?")) {
+            try { localStorage.clear(); } catch (e) {}
+            usuarioChapaAtivo = "";
+            usuarioNomeAtivo = "";
+            mostrarLogin();
         }
     }
 
     function mudarMes() {
-        localStorage.setItem("vipol_mes", document.getElementById("sel-mes").value);
+        const elMes = document.getElementById("sel-mes");
+        if (elMes) {
+            gravarStorageSeguro("vipol_mes", elMes.value);
+        }
         carregarMes();
     }
 
     function inicializarDias() {
         const container = document.getElementById('lista-pontos');
+        if (!container) return;
         let htmlDias = '';
         for (let i = 1; i <= 31; i++) {
             let d = i < 10 ? '0' + i : i;
@@ -273,24 +459,92 @@
                     <span class="dia-badge" id="lbl-badge-dia-${i}">Dia ${d}</span>
                     <div class="valores-dia">
                         <span class="v-extra id-extra-relogio">0:00</span>
+                        <span class="v-folga id-folga-badge"></span>
                         <span class="v-money id-extra-dinheiro">R$ 0,00</span>
                     </div>
                 </div>
+                <div class="barra-tipo-dia">
+                    <select class="sel-tipo-dia" onchange="salvarEDigitar()">
+                        <option value="NORMAL">Turno Normal (HE 50%)</option>
+                        <option value="FERIADO_60_1DIA">Feriado (60% + 1 dia)</option>
+                        <option value="FOLGA_VENDIDA">Folga Vendida (100%)</option>
+                        <option value="FOLGA">Folga Normal</option>
+                    </select>
+                </div>
                 <div class="inputs-row">
-                    <div class="campo"><label>Entrada</label><input type="text" class="in-entrada" placeholder="08:00" oninput="salvarEDigitar()"></div>
+                    <div class="campo"><label>Entrada</label><input type="text" class="in-entrada" placeholder="03:25" oninput="salvarEDigitar()"></div>
                     <div class="campo"><label>Minutos Janta</label><input type="text" class="in-janta" placeholder="60" oninput="salvarEDigitar()"></div>
-                    <div class="campo"><label>Saída</label><input type="text" class="in-saida" placeholder="16:20" oninput="salvarEDigitar()"></div>
+                    <div class="campo"><label>Saída</label><input type="text" class="in-saida" placeholder="12:05" oninput="salvarEDigitar()"></div>
                 </div>
                 <div class="inputs-row-extra">
                     <div class="campo"><label>Dinheiro Recebido (R$)</label><input type="text" class="in-dinheiro-dia" placeholder="0.00" oninput="salvarEDigitar()"></div>
+                </div>
+                <div class="secao-fotos">
+                    <div style="flex:1;">
+                        <button type="button" class="btn-foto" id="btn-foto-frente-${i}" onclick="acionarCamera(${i}, 'frente')">📸 Ficha Frente</button>
+                        <img id="prev-frente-${i}" class="preview-mini-foto" data-url="">
+                        <input type="file" id="input-file-frente-${i}" accept="image/*" style="display:none" onchange="processarFoto(event, ${i}, 'frente')">
+                    </div>
+                    <div style="flex:1;">
+                        <button type="button" class="btn-foto" id="btn-foto-verso-${i}" onclick="acionarCamera(${i}, 'verso')">📸 Ficha Verso</button>
+                        <img id="prev-verso-${i}" class="preview-mini-foto" data-url="">
+                        <input type="file" id="input-file-verso-${i}" accept="image/*" style="display:none" onchange="processarFoto(event, ${i}, 'verso')">
+                    </div>
                 </div>
             </div>`;
         }
         container.innerHTML = htmlDias;
     }
 
+    function acionarCamera(dia, tipo) { document.getElementById(`input-file-${tipo}-${dia}`).click(); }
+
+    function processarFoto(event, dia, tipo) {
+        if (!storage) return;
+        const arquivo = event.target.files[0];
+        if (!arquivo) return;
+
+        const mesAtual = document.getElementById('sel-mes').value;
+        const nomeArquivo = `fotos_ponto/${usuarioChapaAtivo}_${mesAtual}_dia${dia}_${tipo}.jpg`;
+        const storageRef = storage.ref().child(nomeArquivo);
+
+        setStatus("Enviando foto... 📷");
+
+        storageRef.put(arquivo).then((snapshot) => {
+            snapshot.ref.getDownloadURL().then((downloadURL) => {
+                const btn = document.getElementById(`btn-foto-${tipo}-${dia}`);
+                const prev = document.getElementById(`prev-${tipo}-${dia}`);
+                
+                btn.classList.add('tem-foto'); 
+                btn.innerText = `✔️ ${tipo.toUpperCase()}`;
+                
+                prev.src = downloadURL; 
+                prev.dataset.url = downloadURL;
+                prev.style.display = 'block';
+                
+                prev.onclick = function() { ampliarFoto(downloadURL); };
+                
+                salvarEDigitar();
+                setStatus("Foto enviada com sucesso! ✅");
+            });
+        }).catch(() => {
+            setStatus("Erro ao enviar foto ❌");
+        });
+    }
+
+    function ampliarFoto(src) {
+        if (!src) return;
+        const modalImg = document.getElementById('img-modal-zoom');
+        const modalDiv = document.getElementById('modal-foto');
+        modalImg.src = src;
+        modalDiv.style.display = 'flex';
+    }
+
+    function fecharModalFoto() {
+        document.getElementById('modal-foto').style.display = 'none';
+    }
+
     function obterDiasUteisEDomingosDoMes() {
-        const mes = MAPEAMENTO_MESES[document.getElementById('sel-mes').value];
+        const mes = MAPEAMENTO_MESES[document.getElementById('sel-mes').value] || 0;
         let uteis = 0, domingos = 0;
         for (let i = 1; i <= 31; i++) {
             let d = new Date(2026, mes, i);
@@ -301,7 +555,7 @@
     }
 
     function atualizarCalendarioDiasSemana() {
-        const mes = MAPEAMENTO_MESES[document.getElementById('sel-mes').value];
+        const mes = MAPEAMENTO_MESES[document.getElementById('sel-mes').value] || 0;
         for (let i = 1; i <= 31; i++) {
             let card = document.getElementById(`card-dia-${i}`);
             let badge = document.getElementById(`lbl-badge-dia-${i}`);
@@ -345,153 +599,348 @@
         const cards = document.querySelectorAll('.linha-ponto');
         if(cards.length === 0) return;
 
-        let totalMinExtras = 0, ganhoExtras = 0, ganhoNoturno = 0, diasTrab = 0, totalDinheiro = 0;
-        const SALARIO_BASE = 3143.00, VALE = 1258.00, HORA_NORM = SALARIO_BASE / 220, AD_NOT_HORA = HORA_NORM * 0.20;
+        const cfgEscala = obterConfigEscala();
+        const SALARIO_BASE = parseMoedaInput(document.getElementById('pref-salario').value) || 3143.00;
+        const VALE = SALARIO_BASE * 0.40;
+        const HORA_NORM = SALARIO_BASE / cfgEscala.divisor;
+        const AD_NOT_HORA = HORA_NORM * 0.20;
+        const percFolga = (parseFloat(document.getElementById('pref-perc-folga').value) || 100) / 100;
+        const valorUmDiaJornada = (cfgEscala.jornadaMin / 60) * HORA_NORM;
+
+        let totalMinExtras = 0, ganhoExtras = 0, ganhoFolgasFeriados = 0, ganhoNoturno = 0, diasTrab = 0, totalDinheiro = 0;
 
         cards.forEach(card => {
             if (card.style.display === 'none') return;
             let ent = card.querySelector('.in-entrada').value.trim().toUpperCase();
             let sai = card.querySelector('.in-saida').value.trim().toUpperCase();
+            let tipoDiaSel = card.querySelector('.sel-tipo-dia');
+            let tipoDia = tipoDiaSel ? tipoDiaSel.value : 'NORMAL';
+
+            if (ent === 'F' || ent === 'FOLGA' || sai === 'F' || sai === 'FOLGA') {
+                tipoDia = 'FOLGA';
+            }
+
+            card.classList.toggle('folga-vendida-card', tipoDia === 'FOLGA_VENDIDA');
+            card.classList.toggle('feriado-card', tipoDia === 'FERIADO_60_1DIA');
+
             let jan = parseInt(card.querySelector('.in-janta').value, 10);
             if (isNaN(jan)) jan = 60;
-            let dinVal = parseFloat(card.querySelector('.in-dinheiro-dia').value.replace(',', '.')) || 0;
+            let dinVal = parseMoedaInput(card.querySelector('.in-dinheiro-dia').value);
             totalDinheiro += dinVal;
 
             let txtR = card.querySelector('.id-extra-relogio');
+            let txtF = card.querySelector('.id-folga-badge');
             let txtD = card.querySelector('.id-extra-dinheiro');
+            txtF.className = "v-folga id-folga-badge";
+            txtF.innerText = "";
 
-            if (ent === 'F' || ent === 'FOLGA' || sai === 'F' || sai === 'FOLGA') {
-                txtR.innerText = "Folga"; txtD.innerText = "R$ 0,00"; return;
+            if (tipoDia === 'FOLGA') {
+                txtR.innerText = "Folga"; txtD.innerText = formatarBRL(0); return;
             }
 
             let eMin = textoParaMinutos(ent), sMin = textoParaMinutos(sai);
             if (eMin !== null && sMin !== null) {
                 diasTrab++;
                 if (sMin <= eMin) sMin += 1440;
-                let tEmpresa = sMin - eMin;
                 let tempos = separarMinutosDiurnosENoturnos(eMin, sMin);
                 ganhoNoturno += (tempos.noturnos / 60) * AD_NOT_HORA;
-                let efetivo = (tempos.diurnos + tempos.noturnos) - jan;
+                let efetivo = Math.max(0, (tempos.diurnos + tempos.noturnos) - jan);
 
-                if (efetivo > 440) {
-                    let ex = efetivo - 440;
-                    totalMinExtras += ex;
-                    txtR.innerText = minutesParaTexto(ex);
-                    let gEx = (ex / 60) * (HORA_NORM * 1.5);
-                    ganhoExtras += gEx;
-                    txtD.innerText = "R$ " + gEx.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+                if (tipoDia === 'FERIADO_60_1DIA') {
+                    let horasTrabFeriado = efetivo / 60;
+                    let gFer = (horasTrabFeriado * (HORA_NORM * 1.60)) + valorUmDiaJornada;
+                    ganhoFolgasFeriados += gFer;
+                    txtR.innerText = minutesParaTexto(efetivo);
+                    txtF.className = "v-feriado id-folga-badge";
+                    txtF.innerText = "FERIADO 60% + 1 DIA";
+                    txtD.innerText = formatarBRL(gFer);
+                } else if (tipoDia === 'FOLGA_VENDIDA') {
+                    let horasFolga = efetivo / 60;
+                    let gFolga = horasFolga * (HORA_NORM * (1 + percFolga));
+                    ganhoFolgasFeriados += gFolga;
+                    txtR.innerText = minutesParaTexto(efetivo);
+                    txtF.innerText = `FOLGA ${Math.round(percFolga*100)}%`;
+                    txtD.innerText = formatarBRL(gFolga);
                 } else {
-                    txtR.innerText = "0:00"; txtD.innerText = "R$ 0,00";
+                    if (efetivo > cfgEscala.jornadaMin) {
+                        let ex = efetivo - cfgEscala.jornadaMin;
+                        totalMinExtras += ex;
+                        txtR.innerText = minutesParaTexto(ex);
+                        let gEx = (ex / 60) * (HORA_NORM * 1.5);
+                        ganhoExtras += gEx;
+                        txtD.innerText = formatarBRL(gEx);
+                    } else {
+                        txtR.innerText = "0:00"; txtD.innerText = formatarBRL(0);
+                    }
                 }
             } else {
-                txtR.innerText = "0:00"; txtD.innerText = "R$ 0,00";
+                if (tipoDia === 'FERIADO_60_1DIA') {
+                    ganhoFolgasFeriados += valorUmDiaJornada;
+                    txtR.innerText = "0:00";
+                    txtF.className = "v-feriado id-folga-badge";
+                    txtF.innerText = "FERIADO + 1 DIA";
+                    txtD.innerText = formatarBRL(valorUmDiaJornada);
+                } else {
+                    txtR.innerText = tipoDia === 'FOLGA_VENDIDA' ? "Folga 100%" : "0:00";
+                    txtD.innerText = formatarBRL(0);
+                }
             }
         });
 
         let dsr = 0, prop = obterDiasUteisEDomingosDoMes();
-        if (prop.diasUteis > 0) dsr = ((ganhoExtras + ganhoNoturno) / prop.diasUteis) * prop.domingos;
+        if (prop.diasUteis > 0) dsr = ((ganhoExtras + ganhoFolgasFeriados + ganhoNoturno) / prop.diasUteis) * prop.domingos;
 
         let gExArred = Math.round(ganhoExtras * 100) / 100;
+        let gFolgaFerArred = Math.round(ganhoFolgasFeriados * 100) / 100;
         let gNotArred = Math.round(ganhoNoturno * 100) / 100;
-        let brutoBase = SALARIO_BASE + gExArred + gNotArred + dsr;
+        let brutoBase = SALARIO_BASE + gExArred + gFolgaFerArred + gNotArred + dsr;
 
         let inssVal = calcularImpostos(brutoBase, parseInt(document.getElementById('pref-filhos').value) || 0).inss;
         if (Math.abs(inssVal - 298.95) < 30 && diasTrab === 0) inssVal = 298.95;
 
         let irrfVal = calcularImpostos(brutoBase, parseInt(document.getElementById('pref-filhos').value) || 0).irrf;
-        let descExtras = parseFloat(document.getElementById('input-desc-extras').value.replace(',', '.')) || 0;
+        let descExtras = parseMoedaInput(document.getElementById('input-desc-extras').value);
         let comissao = totalDinheiro * 0.03;
 
+        document.getElementById('resumo-salario-base').value = formatarBRL(SALARIO_BASE);
+        document.getElementById('resumo-vale').value = formatarBRL(VALE);
         document.getElementById('total-dias-trab').value = diasTrab + " dias";
         document.getElementById('resumo-horas-banco').value = minutesParaTexto(totalMinExtras);
-        document.getElementById('resumo-extras-reais').value = "R$ " + gExArred.toLocaleString('pt-BR', {minimumFractionDigits: 2});
-        document.getElementById('resumo-dsr').value = "R$ " + dsr.toLocaleString('pt-BR', {minimumFractionDigits: 2});
-        document.getElementById('resumo-adicional-noturno').value = "R$ " + gNotArred.toLocaleString('pt-BR', {minimumFractionDigits: 2});
-        document.getElementById('resumo-dinheiro-total').value = "R$ " + totalDinheiro.toLocaleString('pt-BR', {minimumFractionDigits: 2});
-        document.getElementById('resumo-comissao-3porcento').value = "R$ " + comissao.toLocaleString('pt-BR', {minimumFractionDigits: 2});
-        document.getElementById('resumo-inss').value = "R$ " + inssVal.toLocaleString('pt-BR', {minimumFractionDigits: 2});
-        document.getElementById('resumo-irrf').value = "R$ " + irrfVal.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+        document.getElementById('resumo-folgas-reais').value = formatarBRL(gFolgaFerArred);
+        document.getElementById('resumo-extras-reais').value = formatarBRL(gExArred);
+        document.getElementById('resumo-dsr').value = formatarBRL(dsr);
+        document.getElementById('resumo-adicional-noturno').value = formatarBRL(gNotArred);
+        document.getElementById('resumo-comissao-3porcento').value = formatarBRL(comissao);
+        document.getElementById('resumo-inss').value = formatarBRL(inssVal);
+        document.getElementById('resumo-irrf').value = formatarBRL(irrfVal);
 
         let liquidoDia05 = brutoBase - VALE - inssVal - irrfVal - descExtras;
         let totalFinal = brutoBase + comissao;
 
-        document.getElementById('txt-receber-dia-05').value = "R$ " + liquidoDia05.toLocaleString('pt-BR', {minimumFractionDigits: 2});
-        document.getElementById('txt-total-final').innerText = "R$ " + totalFinal.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+        document.getElementById('txt-receber-dia-05').value = formatarBRL(liquidoDia05);
+        document.getElementById('txt-total-final').innerText = formatarBRL(totalFinal);
+    }
+
+    function propagarSalarioParaMesesFuturos(mesAtualNome, novoSalarioStr) {
+        if (!db) return;
+        const idxAtual = MAPEAMENTO_MESES[mesAtualNome];
+        if (idxAtual === undefined || idxAtual >= MESES_NOMES_ARRAY.length - 1) return;
+
+        function atualizarProximo(indice) {
+            if (indice >= MESES_NOMES_ARRAY.length) return;
+            const mesFuturo = MESES_NOMES_ARRAY[indice];
+            const refFuturo = db.collection("pontos_funcionarios").doc(`${usuarioChapaAtivo}_${mesFuturo}`);
+
+            refFuturo.get().then((snap) => {
+                if (!snap.exists) {
+                    refFuturo.set({
+                        nome: usuarioNomeAtivo,
+                        chapa: usuarioChapaAtivo,
+                        salarioBase: novoSalarioStr,
+                        salarioProprio: false
+                    }, { merge: true }).then(() => atualizarProximo(indice + 1));
+                } else {
+                    const dataFuturo = snap.data();
+                    if (!dataFuturo.salarioProprio) {
+                        refFuturo.set({
+                            salarioBase: novoSalarioStr
+                        }, { merge: true }).then(() => atualizarProximo(indice + 1));
+                    }
+                }
+            }).catch(() => {});
+        }
+
+        atualizarProximo(idxAtual + 1);
     }
 
     function salvarEDigitar() {
         calcularTudo();
-        if (carregandoDados || !usuarioChapaAtivo) return;
-        document.getElementById('txt-status-nuvem').innerText = "Digitando... ⏳";
+        if (carregandoDados || !usuarioChapaAtivo || !db) return;
+        setStatus("Digitando... ⏳");
         clearTimeout(timeoutSalvar);
         
         timeoutSalvar = setTimeout(() => {
+            const mesAtual = document.getElementById('sel-mes').value;
+            const salarioStr = document.getElementById('pref-salario').value.trim() || "3143.00";
+            const marcouProprio = salarioEhProprioDoMesAtual;
+
             let dados = {
-                nome: usuarioNomeAtivo, chapa: usuarioChapaAtivo,
+                nome: usuarioNomeAtivo,
+                chapa: usuarioChapaAtivo,
                 descExtras: document.getElementById('input-desc-extras').value,
-                filhos: document.getElementById('pref-filhos').value, dias: []
+                filhos: document.getElementById('pref-filhos').value,
+                tipoEscala: document.getElementById('pref-escala').value,
+                salarioBase: salarioStr,
+                salarioProprio: marcouProprio,
+                percFolga: document.getElementById('pref-perc-folga').value,
+                dias: []
             };
             for (let i = 1; i <= 31; i++) {
                 let card = document.getElementById(`card-dia-${i}`);
                 if(card) {
                     dados.dias.push({
+                        tipoDia: card.querySelector('.sel-tipo-dia').value,
                         ent: card.querySelector('.in-entrada').value,
                         jan: card.querySelector('.in-janta').value,
                         sai: card.querySelector('.in-saida').value,
-                        din: card.querySelector('.in-dinheiro-dia').value
+                        din: card.querySelector('.in-dinheiro-dia').value,
+                        fotFrente: document.getElementById(`prev-frente-${i}`).dataset.url || '',
+                        fotVerso: document.getElementById(`prev-verso-${i}`).dataset.url || ''
                     });
                 }
             }
-            db.collection("pontos_funcionarios").doc(`${usuarioChapaAtivo}_${document.getElementById('sel-mes').value}`).set(dados)
-            .then(() => { document.getElementById('txt-status-nuvem').innerText = "Salvo na Nuvem! ✅"; })
-            .catch((err) => { 
-                console.error(err);
-                document.getElementById('txt-status-nuvem').innerText = "Erro ao salvar ❌"; 
-            });
+            db.collection("pontos_funcionarios").doc(`${usuarioChapaAtivo}_${mesAtual}`).set(dados, { merge: true })
+            .then(() => {
+                if (marcouProprio) {
+                    propagarSalarioParaMesesFuturos(mesAtual, salarioStr);
+                    salarioEhProprioDoMesAtual = false;
+                }
+                setStatus("Salvo na Nuvem! ✅");
+            })
+            .catch(() => { setStatus("Erro ao salvar ❌"); });
         }, 1000);
+    }
+
+    function buscarSalarioHerdadoDosMesesAnteriores(mesAtualNome, callback) {
+        if (!db) { callback("3143.00"); return; }
+        const idxAtual = MAPEAMENTO_MESES[mesAtualNome];
+        if (idxAtual === undefined || idxAtual <= 0) {
+            callback("3143.00");
+            return;
+        }
+
+        function verificarAnterior(indice) {
+            if (indice < 0) {
+                callback("3143.00");
+                return;
+            }
+            const mesAnt = MESES_NOMES_ARRAY[indice];
+            db.collection("pontos_funcionarios").doc(`${usuarioChapaAtivo}_${mesAnt}`).get()
+                .then((snap) => {
+                    if (snap.exists && snap.data().salarioBase) {
+                        callback(String(snap.data().salarioBase));
+                    } else {
+                        verificarAnterior(indice - 1);
+                    }
+                })
+                .catch(() => verificarAnterior(indice - 1));
+        }
+
+        verificarAnterior(idxAtual - 1);
     }
 
     function carregarMes() {
         if (!usuarioChapaAtivo) return;
         carregandoDados = true;
-        document.getElementById('txt-status-nuvem').innerText = "Carregando... 🔄";
+        salarioEhProprioDoMesAtual = false;
         let mes = document.getElementById('sel-mes').value;
         atualizarCalendarioDiasSemana();
 
-        db.collection("pontos_funcionarios").doc(`${usuarioChapaAtivo}_${mes}`).get().then((doc) => {
-            if (doc.exists) {
-                let d = doc.data();
-                document.getElementById('input-desc-extras').value = d.descExtras || "";
-                document.getElementById('pref-filhos').value = d.filhos || "0";
-                for (let i = 1; i <= 31; i++) {
-                    let card = document.getElementById(`card-dia-${i}`);
-                    if (card && d.dias && d.dias[i-1]) {
-                        let info = d.dias[i-1];
-                        card.querySelector('.in-entrada').value = info.ent || "";
-                        card.querySelector('.in-janta').value = info.jan || "60";
-                        card.querySelector('.in-saida').value = info.sai || "";
-                        card.querySelector('.in-dinheiro-dia').value = info.din || "";
-                    }
-                }
-                document.getElementById('txt-status-nuvem').innerText = "Carregado da Nuvem! ☁️";
-            } else {
-                document.getElementById('input-desc-extras').value = "";
-                document.getElementById('pref-filhos').value = "0";
-                for (let i = 1; i <= 31; i++) {
-                    let card = document.getElementById(`card-dia-${i}`);
-                    if (card) {
-                        card.querySelector('.in-entrada').value = "";
-                        card.querySelector('.in-janta').value = "60";
-                        card.querySelector('.in-saida').value = "";
-                        card.querySelector('.in-dinheiro-dia').value = "";
-                    }
-                }
-                document.getElementById('txt-status-nuvem').innerText = "Mês sem registros salvos 📂";
-            }
+        function concluir() {
             calcularTudo();
+            esconderLogin();
             setTimeout(() => { carregandoDados = false; }, 300);
             irParaDiaAtual();
-        }).catch(() => { carregandoDados = false; });
+        }
+
+        if (!db) {
+            setStatus("Sem conexão com Firestore ⚠️");
+            concluir();
+            return;
+        }
+
+        setStatus("Carregando... 🔄");
+
+        db.collection("pontos_funcionarios").doc(`${usuarioChapaAtivo}_${mes}`).get().then((doc) => {
+            try {
+                if (doc.exists) {
+                    let d = doc.data() || {};
+                    document.getElementById('input-desc-extras').value = d.descExtras || "";
+                    document.getElementById('pref-filhos').value = d.filhos || "0";
+                    const mapaLegadoEscala = {
+                        "6x1": "6x1_720",
+                        "5x2_840": "5x2_42h_824",
+                        "5x2_848": "5x2_44h",
+                        "5x2_800": "5x2_40h"
+                    };
+                    const escalaSalva = mapaLegadoEscala[d.tipoEscala] || d.tipoEscala || "6x1_720";
+                    document.getElementById('pref-escala').value = escalaSalva;
+                    document.getElementById('pref-perc-folga').value = d.percFolga || "100";
+
+                    for (let i = 1; i <= 31; i++) {
+                        let card = document.getElementById(`card-dia-${i}`);
+                        if (card && d.dias && d.dias[i-1]) {
+                            let info = d.dias[i-1];
+                            card.querySelector('.sel-tipo-dia').value = info.tipoDia || "NORMAL";
+                            card.querySelector('.in-entrada').value = info.ent || "";
+                            card.querySelector('.in-janta').value = info.jan || "60";
+                            card.querySelector('.in-saida').value = info.sai || "";
+                            card.querySelector('.in-dinheiro-dia').value = info.din || "";
+                            
+                            if (info.fotFrente) {
+                                let p = document.getElementById(`prev-frente-${i}`); 
+                                p.src = info.fotFrente; 
+                                p.dataset.url = info.fotFrente;
+                                p.style.display = 'block';
+                                p.onclick = function() { ampliarFoto(info.fotFrente); };
+                                let b = document.getElementById(`btn-foto-frente-${i}`); 
+                                b.classList.add('tem-foto'); 
+                                b.innerText = "✔️ FRENTE";
+                            }
+                            if (info.fotVerso) {
+                                let p = document.getElementById(`prev-verso-${i}`); 
+                                p.src = info.fotVerso; 
+                                p.dataset.url = info.fotVerso;
+                                p.style.display = 'block';
+                                p.onclick = function() { ampliarFoto(info.fotVerso); };
+                                let b = document.getElementById(`btn-foto-verso-${i}`); 
+                                b.classList.add('tem-foto'); 
+                                b.innerText = "✔️ VERSO";
+                            }
+                        }
+                    }
+                    setStatus("Carregado da Nuvem! ☁️");
+
+                    if (d.salarioBase) {
+                        document.getElementById('pref-salario').value = d.salarioBase;
+                        concluir();
+                    } else {
+                        buscarSalarioHerdadoDosMesesAnteriores(mes, function(salHerdado) {
+                            document.getElementById('pref-salario').value = salHerdado;
+                            concluir();
+                        });
+                    }
+                } else {
+                    document.getElementById('input-desc-extras').value = "";
+                    document.getElementById('pref-filhos').value = "0";
+                    for (let i = 1; i <= 31; i++) {
+                        let card = document.getElementById(`card-dia-${i}`);
+                        if (card) {
+                            card.querySelector('.sel-tipo-dia').value = "NORMAL";
+                            card.querySelector('.in-entrada').value = "";
+                            card.querySelector('.in-janta').value = "60";
+                            card.querySelector('.in-saida').value = "";
+                            card.querySelector('.in-dinheiro-dia').value = "";
+                            
+                            let prevF = document.getElementById(`prev-frente-${i}`);
+                            prevF.style.display = 'none'; prevF.dataset.url = "";
+                            let prevV = document.getElementById(`prev-verso-${i}`);
+                            prevV.style.display = 'none'; prevV.dataset.url = "";
+                        }
+                    }
+                    setStatus("Mês sem registros salvos 📂");
+                    buscarSalarioHerdadoDosMesesAnteriores(mes, function(salHerdado) {
+                        document.getElementById('pref-salario').value = salHerdado;
+                        concluir();
+                    });
+                }
+            } catch (e) {
+                concluir();
+            }
+        }).catch(() => {
+            setStatus("Erro ao carregar da nuvem ⚠️");
+            concluir();
+        });
     }
 
     function abrirTelaImpressaoPDF() {
@@ -502,7 +951,9 @@
         setTimeout(() => { document.querySelectorAll('.linha-ponto').forEach(c => c.classList.remove('ocultar-no-pdf')); }, 1000);
     }
 
-    window.onload = verificarSessao;
+    document.addEventListener("DOMContentLoaded", verificarSessao);
+    window.addEventListener("load", verificarSessao);
+    setTimeout(verificarSessao, 150);
 </script>
 </body>
 </html>
