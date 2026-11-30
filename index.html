@@ -466,7 +466,7 @@
                 <div class="barra-tipo-dia">
                     <select class="sel-tipo-dia" onchange="salvarEDigitar()">
                         <option value="NORMAL">Turno Normal (HE 50%)</option>
-                        <option value="FERIADO_60_1DIA">Feriado (60% + 1 dia)</option>
+                        <option value="FERIADO_60_1DIA">Feriado (Escala + HE 60% + 1 dia)</option>
                         <option value="FOLGA_VENDIDA">Folga Vendida (100%)</option>
                         <option value="FOLGA">Folga Normal</option>
                     </select>
@@ -647,13 +647,21 @@
                 let efetivo = Math.max(0, (tempos.diurnos + tempos.noturnos) - jan);
 
                 if (tipoDia === 'FERIADO_60_1DIA') {
-                    let horasTrabFeriado = efetivo / 60;
-                    let gFer = (horasTrabFeriado * (HORA_NORM * 1.60)) + valorUmDiaJornada;
-                    ganhoFolgasFeriados += gFer;
-                    txtR.innerText = minutesParaTexto(efetivo);
+                    let gDiaFeriado = valorUmDiaJornada;
+                    if (efetivo > cfgEscala.jornadaMin) {
+                        let exFer = efetivo - cfgEscala.jornadaMin;
+                        totalMinExtras += exFer;
+                        txtR.innerText = minutesParaTexto(exFer);
+                        let gExFer = (exFer / 60) * (HORA_NORM * 1.60);
+                        ganhoExtras += gExFer;
+                        gDiaFeriado += gExFer;
+                    } else {
+                        txtR.innerText = "0:00";
+                    }
+                    ganhoFolgasFeriados += valorUmDiaJornada;
                     txtF.className = "v-feriado id-folga-badge";
-                    txtF.innerText = "FERIADO 60% + 1 DIA";
-                    txtD.innerText = formatarBRL(gFer);
+                    txtF.innerText = "FERIADO + 1 DIA (HE 60%)";
+                    txtD.innerText = formatarBRL(gDiaFeriado);
                 } else if (tipoDia === 'FOLGA_VENDIDA') {
                     let horasFolga = efetivo / 60;
                     let gFolga = horasFolga * (HORA_NORM * (1 + percFolga));
