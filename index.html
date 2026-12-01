@@ -63,8 +63,13 @@
         }
         .info-campo input.editavel-perfil.curto { width: 58px; flex: none; text-align: center; }
         .info-campo input.editavel-perfil.salario-input { width: 120px; flex: none; text-align: right; color: #22c55e !important; }
-        .btn-logout { background: transparent; color: #f87171; border: 1px solid #7f1d1d; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; cursor: pointer; text-transform: uppercase; }
-        .btn-limpar-mes { background: transparent; color: #fbbf24; border: 1px solid #78350f; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; cursor: pointer; text-transform: uppercase; margin-left: auto; }
+        .btn-logout { background: transparent; color: #f87171; border: 1px solid #7f1d1d; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; cursor: pointer; text-transform: uppercase; margin-left: auto; }
+        .rodape-lista-limpeza { margin-top: 4px; margin-bottom: 12px; display: flex; justify-content: center; }
+        .btn-limpar-mes {
+            width: 100%; background: #18181c; color: #fbbf24; border: 1px solid #78350f;
+            padding: 10px 12px; border-radius: 8px; font-size: 11px; font-weight: bold;
+            cursor: pointer; text-transform: uppercase; letter-spacing: 0.4px;
+        }
 
         .lista-pontos { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 480px; margin: 0 auto; }
         .card-dia { background: #18181c !important; border-radius: 10px; padding: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); border: 1px solid #2d2d34; }
@@ -122,7 +127,7 @@
         .btn-pdf { width: 100%; background-color: #10b981 !important; color: #ffffff !important; border: none; padding: 8px; font-size: 12px; font-weight: bold; border-radius: 6px; cursor: pointer; text-transform: uppercase; }
 
         @media print {
-            .ocultar-no-pdf, .tela-login, .modal-foto, .btn-pdf-container, .btn-logout, .btn-limpar-mes, .secao-fotos { display: none !important; }
+            .ocultar-no-pdf, .tela-login, .modal-foto, .btn-pdf-container, .btn-logout, .rodape-lista-limpeza, .btn-limpar-mes, .secao-fotos { display: none !important; }
             body { padding-bottom: 10px !important; background: #ffffff !important; color: #000000 !important; }
             .painel-resumo { position: static !important; box-shadow: none !important; border: 1px solid #ccc !important; }
         }
@@ -176,7 +181,6 @@
             <div class="info-campo"><span>Colaborador:</span><input type="text" id="txt-nome-colaborador" readonly></div>
             <div class="info-campo">
                 <span>Registro (Chapa):</span><input type="text" id="txt-chapa-colaborador" readonly>
-                <button type="button" class="btn-limpar-mes" onclick="limparMesAtual()">Limpar Mês</button>
                 <button type="button" class="btn-logout" onclick="fazerLogout()">Trocar Usuário</button>
             </div>
 
@@ -206,6 +210,10 @@
     </div>
 
     <div class="lista-pontos" id="lista-pontos"></div>
+
+    <div class="topo rodape-lista-limpeza">
+        <button type="button" class="btn-limpar-mes" onclick="limparMesAtual()">🧹 Limpar Lançamentos do Mês</button>
+    </div>
 
     <div class="painel-resumo">
         <div class="resumo-conteudo">
@@ -295,7 +303,6 @@
     }
 
     function gerarDocId(chapa, ano, mes) {
-        // Mantém o padrão legado para 2026 para preservar todo o histórico já salvo
         if (String(ano) === "2026") {
             return `${chapa}_${mes}`;
         }
@@ -956,7 +963,6 @@
         let mes = document.getElementById('sel-mes').value;
         let ano = obterAnoSelecionado();
 
-        // Sempre limpa a tela antes de buscar o mês selecionado
         resetarCamposNaTela();
         atualizarCalendarioDiasSemana();
 
