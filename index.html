@@ -18,7 +18,7 @@
             color: #e2e8f0 !important;
             font-family: Arial, sans-serif;
             margin: 0; padding: 10px;
-            padding-bottom: 360px;
+            padding-bottom: 165px;
             box-sizing: border-box;
             -webkit-text-size-adjust: 100%;
         }
@@ -48,6 +48,19 @@
             text-align: center; font-weight: bold; outline: none;
             background: transparent !important; color: #dae5f0 !important;
             cursor: pointer; text-transform: uppercase; padding: 2px 6px;
+        }
+
+        .barra-abas {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+            max-width: 480px; margin: 0 auto 10px auto;
+        }
+        .btn-aba {
+            background: #18181c; color: #94a3b8; border: 1px solid #2d2d34;
+            border-radius: 8px; padding: 9px 10px; font-size: 11px; font-weight: bold;
+            text-transform: uppercase; cursor: pointer; letter-spacing: 0.4px;
+        }
+        .btn-aba.ativa {
+            background: #1a365d; color: #ffffff; border-color: #3b82f6;
         }
 
         .info-colaborador {
@@ -106,30 +119,99 @@
         .modal-foto img { max-width: 100%; max-height: 80vh; border-radius: 8px; object-fit: contain; border: 2px solid #3f3f46; }
         .btn-fechar-modal { margin-top: 15px; background: #ef4444; color: white; border: none; padding: 12px 28px; font-weight: bold; font-size: 14px; border-radius: 6px; cursor: pointer; text-transform: uppercase; }
 
-        .painel-resumo { position: fixed; bottom: 0; left: 0; right: 0; background: #161619 !important; border-top: 2px solid #2d2d34; box-shadow: 0 -6px 20px rgba(0,0,0,0.6); padding: 8px; z-index: 999; }
-        .resumo-conteudo { max-width: 480px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px 10px; }
-        .resumo-item { display: flex; flex-direction: column; align-items: flex-start; font-size: 11px; font-weight: bold; border-bottom: 1px solid #232329; padding-bottom: 2px; color: #e2e8f0 !important; }
+        /* Barra compacta da tela principal: apenas Dia 20 e Dia 05 */
+        .barra-pagamentos-fixa {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: #161619 !important; border-top: 2px solid #2d2d34;
+            box-shadow: 0 -6px 20px rgba(0,0,0,0.65); padding: 8px 10px; z-index: 999;
+        }
+        .barra-pagamentos-inner {
+            max-width: 480px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+        }
+        .box-pagamento {
+            background: #18181c; border: 1px solid #2d2d34; border-radius: 8px;
+            padding: 7px 9px; display: flex; flex-direction: column; gap: 2px;
+        }
+        .box-pagamento.destaque-dia05 {
+            background: #1a365d; border-color: #3b82f6;
+        }
+        .box-pagamento span {
+            font-size: 10px; font-weight: bold; text-transform: uppercase; color: #94a3b8;
+        }
+        .box-pagamento.destaque-dia05 span { color: #dbeafe; }
+        .box-pagamento input {
+            width: 100%; border: none; background: transparent !important;
+            font-size: 14px; font-weight: 900; color: #ffffff !important; outline: none;
+        }
+        .status-nuvem-compacto {
+            grid-column: span 2; font-size: 10px; text-align: center; color: #94a3b8; font-weight: bold;
+        }
+
+        /* Aba de detalhamento e conferência do espelho */
+        .aba-detalhes {
+            display: none; max-width: 480px; margin: 0 auto;
+            background: #18181c; border: 1px solid #2d2d34; border-radius: 10px; padding: 12px;
+        }
+        .aba-detalhes.ativa { display: block; }
+        .titulo-secao-detalhe {
+            font-size: 12px; font-weight: 800; text-transform: uppercase;
+            color: #dae5f0; margin-bottom: 8px; padding-bottom: 4px;
+            border-bottom: 1px solid #27272a;
+        }
+        .resumo-conteudo {
+            display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px 10px; margin-bottom: 12px;
+        }
+        .resumo-item {
+            display: flex; flex-direction: column; align-items: flex-start;
+            font-size: 11px; font-weight: bold; border-bottom: 1px solid #232329;
+            padding-bottom: 4px; color: #e2e8f0 !important;
+        }
         .resumo-item span:first-child { color: #94a3b8 !important; font-size: 10px; text-transform: uppercase; }
-        .resumo-item input { width: 100%; border: none; text-align: left; font-size: 12px; font-weight: bold; outline: none; color: #ffffff !important; background: transparent !important; margin-top: 1px; }
-        .resumo-item .editavel { border: 1px solid #2d2d34; background: #121214 !important; padding: 1px 4px; border-radius: 4px; width: 100%; color: #ffffff !important; font-size: 11px; }
+        .resumo-item input {
+            width: 100%; border: none; text-align: left; font-size: 12px; font-weight: bold;
+            outline: none; color: #ffffff !important; background: transparent !important; margin-top: 2px;
+        }
+        .resumo-item .editavel {
+            border: 1px solid #2d2d34; background: #121214 !important;
+            padding: 3px 6px; border-radius: 4px; width: 100%; color: #ffffff !important; font-size: 11px;
+        }
         .desconto-imposto { color: #cbd5e1 !important; }
 
-        .item-dia05 { grid-column: span 3; display: flex; flex-direction: row !important; justify-content: space-between; align-items: center; background: #1e1e24 !important; padding: 4px 8px; border-radius: 6px; border: 1px solid #2d2d34; margin-top: 2px; }
-        .item-dia05 span:first-child { font-size: 12px !important; color: #ffffff !important; }
-        .item-dia05 input { font-size: 13px !important; font-weight: 900 !important; text-align: right !important; width: auto !important; }
-
-        .caixa-total-final { grid-column: span 3; background: #1a365d !important; color: #ffffff !important; padding: 6px 10px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; margin-top: 2px; }
-        .caixa-total-final span:first-child { font-size: 12px; font-weight: bold; }
+        .caixa-total-final {
+            background: #1a365d !important; color: #ffffff !important;
+            padding: 8px 10px; border-radius: 6px; display: flex;
+            justify-content: space-between; align-items: center; margin-bottom: 12px;
+        }
+        .caixa-total-final span:first-child { font-size: 11px; font-weight: bold; }
         .caixa-total-final span:last-child { font-size: 14px; font-weight: 950; text-align: right; }
 
-        .status-nuvem { grid-column: span 3; font-size: 10px; text-align: center; color: #94a3b8; font-weight: bold; margin: 1px 0; }
-        .btn-pdf-container { grid-column: span 3; }
-        .btn-pdf { width: 100%; background-color: #10b981 !important; color: #ffffff !important; border: none; padding: 8px; font-size: 12px; font-weight: bold; border-radius: 6px; cursor: pointer; text-transform: uppercase; }
+        .tabela-espelho {
+            display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px;
+        }
+        .linha-espelho {
+            display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 6px; align-items: center;
+            background: #121214; border: 1px solid #27272a; border-radius: 6px; padding: 6px 8px;
+            font-size: 11px;
+        }
+        .linha-espelho-cabecalho {
+            background: transparent; border: none; color: #94a3b8; font-size: 10px;
+            font-weight: bold; text-transform: uppercase; padding: 2px 8px;
+        }
+        .linha-espelho input {
+            width: 100%; background: #18181c; border: 1px solid #2d2d34; border-radius: 4px;
+            padding: 4px 6px; color: #ffffff; font-size: 11px; font-weight: bold; text-align: right; outline: none;
+        }
+        .diff-valor { text-align: right; font-weight: bold; font-size: 11px; }
+        .diff-ok { color: #22c55e; }
+        .diff-alerta { color: #fbbf24; }
+
+        .btn-pdf { width: 100%; background-color: #10b981 !important; color: #ffffff !important; border: none; padding: 9px; font-size: 12px; font-weight: bold; border-radius: 6px; cursor: pointer; text-transform: uppercase; }
 
         @media print {
-            .ocultar-no-pdf, .tela-login, .modal-foto, .btn-pdf-container, .btn-logout, .rodape-lista-limpeza, .btn-limpar-mes, .secao-fotos { display: none !important; }
+            .ocultar-no-pdf, .tela-login, .modal-foto, .barra-abas, .barra-pagamentos-fixa, .btn-pdf, .btn-logout, .rodape-lista-limpeza, .btn-limpar-mes, .secao-fotos { display: none !important; }
             body { padding-bottom: 10px !important; background: #ffffff !important; color: #000000 !important; }
-            .painel-resumo { position: static !important; box-shadow: none !important; border: 1px solid #ccc !important; }
+            .aba-detalhes { display: block !important; border: 1px solid #ccc !important; }
         }
     </style>
 </head>
@@ -209,13 +291,20 @@
         </div>
     </div>
 
-    <div class="lista-pontos" id="lista-pontos"></div>
-
-    <div class="topo rodape-lista-limpeza">
-        <button type="button" class="btn-limpar-mes" onclick="limparMesAtual()">🧹 Limpar Lançamentos do Mês</button>
+    <div class="barra-abas">
+        <button type="button" id="btn-aba-lancamentos" class="btn-aba ativa" onclick="trocarAba('lancamentos')">Lançamentos</button>
+        <button type="button" id="btn-aba-detalhes" class="btn-aba" onclick="trocarAba('detalhes')">Detalhamento / Espelho</button>
     </div>
 
-    <div class="painel-resumo">
+    <div id="aba-lancamentos">
+        <div class="lista-pontos" id="lista-pontos"></div>
+        <div class="topo rodape-lista-limpeza">
+            <button type="button" class="btn-limpar-mes" onclick="limparMesAtual()">🧹 Limpar Lançamentos do Mês</button>
+        </div>
+    </div>
+
+    <div id="aba-detalhes" class="aba-detalhes">
+        <div class="titulo-secao-detalhe">Resumo Completo do Mês</div>
         <div class="resumo-conteudo">
             <div class="resumo-item"><span>Total Mês</span><input type="text" id="total-dias-trab" readonly value="0 dias"></div>
             <div class="resumo-item"><span>Salário Base</span><input type="text" id="resumo-salario-base" readonly value="R$ 3.143,00"></div>
@@ -232,22 +321,61 @@
             <div class="resumo-item"><span>IRRF (Desconto)</span><input type="text" id="resumo-irrf" readonly value="R$ 0,00" class="desconto-imposto"></div>
             <div class="resumo-item"><span>Comissão 3%</span><input type="text" id="resumo-comissao-3porcento" readonly value="R$ 0,00" style="color: #38bdf8 !important;"></div>
             <div class="resumo-item"><span>Outros Desc. (Conf/Cesta)</span><input type="text" id="input-desc-extras" class="editavel" placeholder="0.00" oninput="salvarEDigitar()"></div>
-            
-            <div class="resumo-item item-dia05">
-                <span>A Receber (Dia 05):</span>
+        </div>
+
+        <div class="caixa-total-final">
+            <span>TOTAL LÍQUIDO + BENEFÍCIOS:</span>
+            <span id="txt-total-final">R$ 0,00</span>
+        </div>
+
+        <div class="titulo-secao-detalhe">Conferência com Espelho / Holerite</div>
+        <div class="tabela-espelho">
+            <div class="linha-espelho linha-espelho-cabecalho">
+                <span>Rubrica</span>
+                <span style="text-align:right;">Espelho (R$)</span>
+                <span style="text-align:right;">Diferença</span>
+            </div>
+            <div class="linha-espelho">
+                <span>Horas Extras</span>
+                <input type="text" inputmode="decimal" id="esp-extras" placeholder="0.00" oninput="salvarEDigitar()">
+                <span id="diff-extras" class="diff-valor">R$ 0,00</span>
+            </div>
+            <div class="linha-espelho">
+                <span>Folgas / Feriados</span>
+                <input type="text" inputmode="decimal" id="esp-folgas" placeholder="0.00" oninput="salvarEDigitar()">
+                <span id="diff-folgas" class="diff-valor">R$ 0,00</span>
+            </div>
+            <div class="linha-espelho">
+                <span>Adic. Noturno</span>
+                <input type="text" inputmode="decimal" id="esp-noturno" placeholder="0.00" oninput="salvarEDigitar()">
+                <span id="diff-noturno" class="diff-valor">R$ 0,00</span>
+            </div>
+            <div class="linha-espelho">
+                <span>Reflexo DSR</span>
+                <input type="text" inputmode="decimal" id="esp-dsr" placeholder="0.00" oninput="salvarEDigitar()">
+                <span id="diff-dsr" class="diff-valor">R$ 0,00</span>
+            </div>
+            <div class="linha-espelho">
+                <span>Líquido Dia 05</span>
+                <input type="text" inputmode="decimal" id="esp-dia05" placeholder="0.00" oninput="salvarEDigitar()">
+                <span id="diff-dia05" class="diff-valor">R$ 0,00</span>
+            </div>
+        </div>
+
+        <button type="button" class="btn-pdf" onclick="abrirTelaImpressaoPDF()">Gerar Relatório PDF</button>
+    </div>
+
+    <div class="barra-pagamentos-fixa">
+        <div class="barra-pagamentos-inner">
+            <div class="box-pagamento">
+                <span>Recebido Dia 20 (Vale)</span>
+                <input type="text" id="resumo-vale-principal" readonly value="R$ 1.257,20" style="color:#f87171 !important;">
+            </div>
+            <div class="box-pagamento destaque-dia05">
+                <span>A Receber Dia 05</span>
                 <input type="text" id="txt-receber-dia-05" readonly value="R$ 0,00">
             </div>
-            
-            <div class="caixa-total-final">
-                <span>TOTAL LÍQUIDO + BENEFÍCIOS:</span>
-                <span id="txt-total-final">R$ 0,00</span>
-            </div>
-            
-            <div class="status-nuvem" id="txt-status-nuvem">Conectando ao Firebase ☁️</div>
-            
-            <div class="btn-pdf-container">
-                <button type="button" class="btn-pdf" onclick="abrirTelaImpressaoPDF()">Gerar Relatório PDF</button>
-            </div>
+            <div class="status-nuvem-compacto" id="txt-status-nuvem">Conectando ao Firebase ☁️</div>
         </div>
     </div>
 
@@ -297,6 +425,26 @@
     const MESES_NOMES_ARRAY = ["Janeiro", "Fevereiro", "Marco", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
     const DIAS_DA_SEMANA_NOMES = ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"];
 
+    function trocarAba(aba) {
+        const divLanc = document.getElementById('aba-lancamentos');
+        const divDet = document.getElementById('aba-detalhes');
+        const btnLanc = document.getElementById('btn-aba-lancamentos');
+        const btnDet = document.getElementById('btn-aba-detalhes');
+
+        if (aba === 'detalhes') {
+            if (divLanc) divLanc.style.display = 'none';
+            if (divDet) divDet.classList.add('ativa');
+            if (btnLanc) btnLanc.classList.remove('ativa');
+            if (btnDet) btnDet.classList.add('ativa');
+            calcularTudo();
+        } else {
+            if (divLanc) divLanc.style.display = 'block';
+            if (divDet) divDet.classList.remove('ativa');
+            if (btnLanc) btnLanc.classList.add('ativa');
+            if (btnDet) btnDet.classList.remove('ativa');
+        }
+    }
+
     function obterAnoSelecionado() {
         const el = document.getElementById('sel-ano');
         return el ? (parseInt(el.value, 10) || 2026) : 2026;
@@ -342,6 +490,24 @@
 
     function formatarBRL(valor) {
         return "R$ " + (parseFloat(valor) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function atualizarLinhaDiferenca(idSpan, valorApp, idInputEspelho) {
+        const elSpan = document.getElementById(idSpan);
+        const elInput = document.getElementById(idInputEspelho);
+        if (!elSpan || !elInput) return;
+
+        const raw = elInput.value.trim();
+        if (raw === "") {
+            elSpan.innerText = "R$ 0,00";
+            elSpan.className = "diff-valor";
+            return;
+        }
+
+        const espVal = parseMoedaInput(raw);
+        const diff = valorApp - espVal;
+        elSpan.innerText = (diff > 0 ? "+ " : "") + formatarBRL(diff);
+        elSpan.className = Math.abs(diff) < 0.02 ? "diff-valor diff-ok" : "diff-valor diff-alerta";
     }
 
     function obterConfigEscala() {
@@ -513,6 +679,10 @@
 
     function resetarCamposNaTela() {
         document.getElementById('input-desc-extras').value = "";
+        ['esp-extras', 'esp-folgas', 'esp-noturno', 'esp-dsr', 'esp-dia05'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = "";
+        });
         for (let i = 1; i <= 31; i++) {
             let card = document.getElementById(`card-dia-${i}`);
             if (card) {
@@ -811,7 +981,8 @@
         let gExArred = Math.round(ganhoExtras * 100) / 100;
         let gFolgaFerArred = Math.round(ganhoFolgasFeriados * 100) / 100;
         let gNotArred = Math.round(ganhoNoturno * 100) / 100;
-        let brutoBase = SALARIO_BASE + gExArred + gFolgaFerArred + gNotArred + dsr;
+        let dsrArred = Math.round(dsr * 100) / 100;
+        let brutoBase = SALARIO_BASE + gExArred + gFolgaFerArred + gNotArred + dsrArred;
 
         let inssVal = calcularImpostos(brutoBase, parseInt(document.getElementById('pref-filhos').value) || 0).inss;
         if (Math.abs(inssVal - 298.95) < 30 && diasTrab === 0) inssVal = 298.95;
@@ -822,11 +993,12 @@
 
         document.getElementById('resumo-salario-base').value = formatarBRL(SALARIO_BASE);
         document.getElementById('resumo-vale').value = formatarBRL(VALE);
+        document.getElementById('resumo-vale-principal').value = formatarBRL(VALE);
         document.getElementById('total-dias-trab').value = diasTrab + " dias";
         document.getElementById('resumo-horas-banco').value = minutesParaTexto(totalMinExtras);
         document.getElementById('resumo-folgas-reais').value = formatarBRL(gFolgaFerArred);
         document.getElementById('resumo-extras-reais').value = formatarBRL(gExArred);
-        document.getElementById('resumo-dsr').value = formatarBRL(dsr);
+        document.getElementById('resumo-dsr').value = formatarBRL(dsrArred);
         document.getElementById('resumo-adicional-noturno').value = formatarBRL(gNotArred);
         document.getElementById('resumo-comissao-3porcento').value = formatarBRL(comissao);
         document.getElementById('resumo-inss').value = formatarBRL(inssVal);
@@ -837,6 +1009,12 @@
 
         document.getElementById('txt-receber-dia-05').value = formatarBRL(liquidoDia05);
         document.getElementById('txt-total-final').innerText = formatarBRL(totalFinal);
+
+        atualizarLinhaDiferenca('diff-extras', gExArred, 'esp-extras');
+        atualizarLinhaDiferenca('diff-folgas', gFolgaFerArred, 'esp-folgas');
+        atualizarLinhaDiferenca('diff-noturno', gNotArred, 'esp-noturno');
+        atualizarLinhaDiferenca('diff-dsr', dsrArred, 'esp-dsr');
+        atualizarLinhaDiferenca('diff-dia05', liquidoDia05, 'esp-dia05');
     }
 
     function propagarSalarioParaMesesFuturos(anoAtual, mesAtualNome, novoSalarioStr) {
@@ -894,6 +1072,13 @@
                 salarioBase: salarioStr,
                 salarioProprio: marcouProprio,
                 percFolga: document.getElementById('pref-perc-folga').value,
+                espelho: {
+                    extras: document.getElementById('esp-extras').value,
+                    folgas: document.getElementById('esp-folgas').value,
+                    noturno: document.getElementById('esp-noturno').value,
+                    dsr: document.getElementById('esp-dsr').value,
+                    dia05: document.getElementById('esp-dia05').value
+                },
                 dias: []
             };
             for (let i = 1; i <= 31; i++) {
@@ -996,6 +1181,14 @@
                     const escalaSalva = mapaLegadoEscala[d.tipoEscala] || d.tipoEscala || "6x1_720";
                     document.getElementById('pref-escala').value = escalaSalva;
                     document.getElementById('pref-perc-folga').value = d.percFolga || "100";
+
+                    if (d.espelho) {
+                        document.getElementById('esp-extras').value = d.espelho.extras || "";
+                        document.getElementById('esp-folgas').value = d.espelho.folgas || "";
+                        document.getElementById('esp-noturno').value = d.espelho.noturno || "";
+                        document.getElementById('esp-dsr').value = d.espelho.dsr || "";
+                        document.getElementById('esp-dia05').value = d.espelho.dia05 || "";
+                    }
 
                     for (let i = 1; i <= 31; i++) {
                         let card = document.getElementById(`card-dia-${i}`);
