@@ -40,11 +40,22 @@
         .campo-login input { padding: 12px; background: #121214; border: 1px solid #2d2d34; border-radius: 8px; color: #ffffff; font-size: 15px; font-weight: bold; outline: none; }
         .btn-acessar { width: 100%; background: #1a365d; color: #ffffff; border: none; padding: 12px; font-size: 14px; font-weight: bold; border-radius: 8px; cursor: pointer; text-transform: uppercase; margin-top: 10px; }
 
-        .topo { text-align: center; margin: 10px auto; max-width: 480px; }
-        .titulo { font-size: 20px; font-weight: 800; color: #dae5f0 !important; text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px; }
-        .barra-periodo { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .bloco-topo-fixo {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background: #121214 !important;
+            padding-top: 4px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #27272a;
+            margin-bottom: 10px;
+        }
+
+        .topo { text-align: center; margin: 0 auto; max-width: 480px; }
+        .titulo { font-size: 18px; font-weight: 800; color: #dae5f0 !important; text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.5px; }
+        .barra-periodo { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 8px; }
         .month-select {
-            border: none; border-bottom: 2px solid #27272a; font-size: 18px;
+            border: none; border-bottom: 2px solid #27272a; font-size: 16px;
             text-align: center; font-weight: bold; outline: none;
             background: transparent !important; color: #dae5f0 !important;
             cursor: pointer; text-transform: uppercase; padding: 2px 6px;
@@ -52,11 +63,11 @@
 
         .barra-abas {
             display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-            max-width: 480px; margin: 0 auto 10px auto;
+            max-width: 480px; margin: 0 auto;
         }
         .btn-aba {
             background: #18181c; color: #94a3b8; border: 1px solid #2d2d34;
-            border-radius: 8px; padding: 9px 10px; font-size: 11px; font-weight: bold;
+            border-radius: 8px; padding: 8px 10px; font-size: 11px; font-weight: bold;
             text-transform: uppercase; cursor: pointer; letter-spacing: 0.4px;
         }
         .btn-aba.ativa {
@@ -64,18 +75,18 @@
         }
 
         .info-colaborador {
-            display: flex; flex-direction: column; gap: 6px; background: #18181c !important;
-            border: 1px solid #2d2d34; border-radius: 10px; padding: 10px; text-align: left; margin-bottom: 10px;
+            display: flex; flex-direction: column; gap: 5px; background: #18181c !important;
+            border: 1px solid #2d2d34; border-radius: 10px; padding: 8px 10px; text-align: left; margin-bottom: 8px;
         }
-        .info-campo { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: bold; color: #94a3b8 !important; }
+        .info-campo { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: bold; color: #94a3b8 !important; }
         .info-campo span { white-space: nowrap; }
-        .info-campo input { flex: 1; border: none; background: transparent !important; font-size: 13px; font-weight: bold; color: #ffffff !important; outline: none; padding: 1px 2px; }
+        .info-campo input { flex: 1; border: none; background: transparent !important; font-size: 12px; font-weight: bold; color: #ffffff !important; outline: none; padding: 1px 2px; }
         .info-campo input.editavel-perfil, .info-campo select.editavel-perfil {
             background: #121214 !important; border: 1px solid #2d2d34; border-radius: 6px;
-            padding: 4px 8px; font-size: 13px; font-weight: bold; color: #ffffff !important; outline: none;
+            padding: 3px 8px; font-size: 12px; font-weight: bold; color: #ffffff !important; outline: none;
         }
-        .info-campo input.editavel-perfil.curto { width: 58px; flex: none; text-align: center; }
-        .info-campo input.editavel-perfil.salario-input { width: 120px; flex: none; text-align: right; color: #22c55e !important; }
+        .info-campo input.editavel-perfil.curto { width: 54px; flex: none; text-align: center; }
+        .info-campo input.editavel-perfil.salario-input { width: 115px; flex: none; text-align: right; color: #22c55e !important; }
         .btn-logout { background: transparent; color: #f87171; border: 1px solid #7f1d1d; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; cursor: pointer; text-transform: uppercase; margin-left: auto; }
         .rodape-lista-limpeza { margin-top: 4px; margin-bottom: 12px; display: flex; justify-content: center; }
         .btn-limpar-mes {
@@ -85,7 +96,11 @@
         }
 
         .lista-pontos { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 480px; margin: 0 auto; }
-        .card-dia { background: #18181c !important; border-radius: 10px; padding: 10px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); border: 1px solid #2d2d34; }
+        .card-dia {
+            background: #18181c !important; border-radius: 10px; padding: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); border: 1px solid #2d2d34;
+            scroll-margin-top: 265px;
+        }
         .card-dia.hoje-destaque { border-color: #3b82f6 !important; box-shadow: 0 0 15px rgba(59, 130, 246, 0.3); }
         .card-dia.folga-vendida-card { border-color: #eab308 !important; }
         .card-dia.feriado-card { border-color: #38bdf8 !important; }
@@ -119,7 +134,6 @@
         .modal-foto img { max-width: 100%; max-height: 80vh; border-radius: 8px; object-fit: contain; border: 2px solid #3f3f46; }
         .btn-fechar-modal { margin-top: 15px; background: #ef4444; color: white; border: none; padding: 12px 28px; font-weight: bold; font-size: 14px; border-radius: 6px; cursor: pointer; text-transform: uppercase; }
 
-        /* Barra compacta da tela principal: apenas Dia 20 e Dia 05 */
         .barra-pagamentos-fixa {
             position: fixed; bottom: 0; left: 0; right: 0;
             background: #161619 !important; border-top: 2px solid #2d2d34;
@@ -148,7 +162,6 @@
             grid-column: span 2; font-size: 10px; text-align: center; color: #94a3b8; font-weight: bold;
         }
 
-        /* Aba de detalhamento e conferência do espelho */
         .aba-detalhes {
             display: none; max-width: 480px; margin: 0 auto;
             background: #18181c; border: 1px solid #2d2d34; border-radius: 10px; padding: 12px;
@@ -209,7 +222,7 @@
         .btn-pdf { width: 100%; background-color: #10b981 !important; color: #ffffff !important; border: none; padding: 9px; font-size: 12px; font-weight: bold; border-radius: 6px; cursor: pointer; text-transform: uppercase; }
 
         @media print {
-            .ocultar-no-pdf, .tela-login, .modal-foto, .barra-abas, .barra-pagamentos-fixa, .btn-pdf, .btn-logout, .rodape-lista-limpeza, .btn-limpar-mes, .secao-fotos { display: none !important; }
+            .ocultar-no-pdf, .tela-login, .modal-foto, .bloco-topo-fixo, .barra-abas, .barra-pagamentos-fixa, .btn-pdf, .btn-logout, .rodape-lista-limpeza, .btn-limpar-mes, .secao-fotos { display: none !important; }
             body { padding-bottom: 10px !important; background: #ffffff !important; color: #000000 !important; }
             .aba-detalhes { display: block !important; border: 1px solid #ccc !important; }
         }
@@ -232,68 +245,70 @@
         <button type="button" class="btn-fechar-modal" onclick="fecharModalFoto()">Fechar</button>
     </div>
 
-    <div class="topo">
-        <div class="titulo">Folha de Ponto Mensal</div>
-        <div class="barra-periodo">
-            <select id="sel-mes" class="month-select" onchange="mudarPeriodo()">
-                <option value="Janeiro">JANEIRO</option>
-                <option value="Fevereiro">FEVEREIRO</option>
-                <option value="Marco">MARÇO</option>
-                <option value="Abril">ABRIL</option>
-                <option value="Maio">MAIO</option>
-                <option value="Junho">JUNHO</option>
-                <option value="Julho">JULHO</option>
-                <option value="Agosto">AGOSTO</option>
-                <option value="Setembro">SETEMBRO</option>
-                <option value="Outubro">OUTUBRO</option>
-                <option value="Novembro">NOVEMBRO</option>
-                <option value="Dezembro">DEZEMBRO</option>
-            </select>
-            <select id="sel-ano" class="month-select" onchange="mudarPeriodo()">
-                <option value="2026">2026</option>
-                <option value="2027">2027</option>
-                <option value="2028">2028</option>
-                <option value="2029">2029</option>
-                <option value="2030">2030</option>
-            </select>
-        </div>
-        
-        <div class="info-colaborador">
-            <div class="info-campo"><span>Empresa:</span><input type="text" value="Vipol" readonly></div>
-            <div class="info-campo"><span>Colaborador:</span><input type="text" id="txt-nome-colaborador" readonly></div>
-            <div class="info-campo">
-                <span>Registro (Chapa):</span><input type="text" id="txt-chapa-colaborador" readonly>
-                <button type="button" class="btn-logout" onclick="fazerLogout()">Trocar Usuário</button>
-            </div>
-
-            <div class="info-campo" style="margin-top: 2px; border-top: 1px dashed #2d2d34; padding-top: 6px; justify-content: space-between;">
-                <span>Escala:</span>
-                <select id="pref-escala" class="editavel-perfil" onchange="salvarEDigitar()">
-                    <option value="6x1_720">6x1 (7h20 / div 220)</option>
-                    <option value="5x2_44h">5x2 - 44h (8h48 / div 220)</option>
-                    <option value="5x2_42h_824">5x2 - 42h (8h24 / div 210)</option>
-                    <option value="5x2_42h_800">5x2 - 42h (8h00 / div 210)</option>
-                    <option value="5x2_40h">5x2 - 40h (8h00 / div 200)</option>
+    <div class="bloco-topo-fixo">
+        <div class="topo">
+            <div class="titulo">Folha de Ponto Mensal</div>
+            <div class="barra-periodo">
+                <select id="sel-mes" class="month-select" onchange="mudarPeriodo()">
+                    <option value="Janeiro">JANEIRO</option>
+                    <option value="Fevereiro">FEVEREIRO</option>
+                    <option value="Marco">MARÇO</option>
+                    <option value="Abril">ABRIL</option>
+                    <option value="Maio">MAIO</option>
+                    <option value="Junho">JUNHO</option>
+                    <option value="Julho">JULHO</option>
+                    <option value="Agosto">AGOSTO</option>
+                    <option value="Setembro">SETEMBRO</option>
+                    <option value="Outubro">OUTUBRO</option>
+                    <option value="Novembro">NOVEMBRO</option>
+                    <option value="Dezembro">DEZEMBRO</option>
+                </select>
+                <select id="sel-ano" class="month-select" onchange="mudarPeriodo()">
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                    <option value="2029">2029</option>
+                    <option value="2030">2030</option>
                 </select>
             </div>
+            
+            <div class="info-colaborador">
+                <div class="info-campo"><span>Empresa:</span><input type="text" value="Vipol" readonly></div>
+                <div class="info-campo"><span>Colaborador:</span><input type="text" id="txt-nome-colaborador" readonly></div>
+                <div class="info-campo">
+                    <span>Registro (Chapa):</span><input type="text" id="txt-chapa-colaborador" readonly>
+                    <button type="button" class="btn-logout" onclick="fazerLogout()">Trocar Usuário</button>
+                </div>
 
-            <div class="info-campo" style="justify-content: space-between;">
-                <span>Salário Base (R$):</span>
-                <input type="text" inputmode="decimal" id="pref-salario" class="editavel-perfil salario-input" value="3143.00" oninput="aoEditarSalarioManual()">
-            </div>
+                <div class="info-campo" style="margin-top: 2px; border-top: 1px dashed #2d2d34; padding-top: 5px; justify-content: space-between;">
+                    <span>Escala:</span>
+                    <select id="pref-escala" class="editavel-perfil" onchange="salvarEDigitar()">
+                        <option value="6x1_720">6x1 (7h20 / div 220)</option>
+                        <option value="5x2_44h">5x2 - 44h (8h48 / div 220)</option>
+                        <option value="5x2_42h_824">5x2 - 42h (8h24 / div 210)</option>
+                        <option value="5x2_42h_800">5x2 - 42h (8h00 / div 210)</option>
+                        <option value="5x2_40h">5x2 - 40h (8h00 / div 200)</option>
+                    </select>
+                </div>
 
-            <div class="info-campo" style="justify-content: space-between;">
-                <span>Filhos Dependentes (IR):</span>
-                <input type="number" id="pref-filhos" class="editavel-perfil curto" value="0" min="0" oninput="salvarEDigitar()">
-                <span>% Folga:</span>
-                <input type="number" id="pref-perc-folga" class="editavel-perfil curto" value="100" min="0" max="200" oninput="salvarEDigitar()">
+                <div class="info-campo" style="justify-content: space-between;">
+                    <span>Salário Base (R$):</span>
+                    <input type="text" inputmode="decimal" id="pref-salario" class="editavel-perfil salario-input" value="3143.00" oninput="aoEditarSalarioManual()">
+                </div>
+
+                <div class="info-campo" style="justify-content: space-between;">
+                    <span>Filhos Dependentes (IR):</span>
+                    <input type="number" id="pref-filhos" class="editavel-perfil curto" value="0" min="0" oninput="salvarEDigitar()">
+                    <span>% Folga:</span>
+                    <input type="number" id="pref-perc-folga" class="editavel-perfil curto" value="100" min="0" max="200" oninput="salvarEDigitar()">
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="barra-abas">
-        <button type="button" id="btn-aba-lancamentos" class="btn-aba ativa" onclick="trocarAba('lancamentos')">Lançamentos</button>
-        <button type="button" id="btn-aba-detalhes" class="btn-aba" onclick="trocarAba('detalhes')">Detalhamento / Espelho</button>
+        <div class="barra-abas">
+            <button type="button" id="btn-aba-lancamentos" class="btn-aba ativa" onclick="trocarAba('lancamentos')">Lançamentos</button>
+            <button type="button" id="btn-aba-detalhes" class="btn-aba" onclick="trocarAba('detalhes')">Detalhamento / Espelho</button>
+        </div>
     </div>
 
     <div id="aba-lancamentos">
@@ -541,8 +556,11 @@
 
             setTimeout(() => {
                 const cardHoje = document.getElementById(`card-dia-${diaAtual}`);
+                const topoFixo = document.querySelector('.bloco-topo-fixo');
                 if (cardHoje) {
-                    cardHoje.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    const alturaTopo = topoFixo ? topoFixo.offsetHeight + 8 : 265;
+                    cardHoje.style.scrollMarginTop = alturaTopo + "px";
+                    cardHoje.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     cardHoje.classList.add('hoje-destaque');
                     setTimeout(() => { cardHoje.classList.remove('hoje-destaque'); }, 2500);
                 }
