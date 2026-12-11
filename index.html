@@ -88,7 +88,89 @@
         .info-campo input.editavel-perfil.curto { width: 54px; flex: none; text-align: center; }
         .info-campo input.editavel-perfil.salario-input { width: 115px; flex: none; text-align: right; color: #22c55e !important; }
         .btn-logout { background: transparent; color: #f87171; border: 1px solid #7f1d1d; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; cursor: pointer; text-transform: uppercase; margin-left: auto; }
-        .rodape-lista-limpeza { margin-top: 4px; margin-bottom: 12px; display: flex; justify-content: center; }
+
+        .bloco-rodape-lista {
+            width: 100%;
+            max-width: 480px;
+            margin: 12px auto 12px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .card-soma-semanas {
+            background: #18181c !important;
+            border: 1px solid #2d2d34;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .card-soma-semanas-cabecalho {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #dae5f0;
+            letter-spacing: 0.4px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #27272a;
+        }
+        .lista-soma-semanas {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .linha-soma-semana {
+            background: #121214;
+            border: 1px solid #232329;
+            border-radius: 7px;
+            padding: 6px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        .linha-soma-semana-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #93c5fd;
+        }
+        .linha-soma-semana-valores {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .total-geral-semanas {
+            background: #1a365d;
+            border: 1px solid #3b82f6;
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .total-geral-semanas-titulo {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #dbeafe;
+            letter-spacing: 0.4px;
+        }
+        .total-geral-semanas-valores {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            font-size: 11px;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .rodape-lista-limpeza { margin-top: 0; margin-bottom: 0; display: flex; justify-content: center; }
         .btn-limpar-mes {
             width: 100%; background: #18181c; color: #fbbf24; border: 1px solid #78350f;
             padding: 10px 12px; border-radius: 8px; font-size: 11px; font-weight: bold;
@@ -258,7 +340,7 @@
         .btn-pdf { width: 100%; background-color: #10b981 !important; color: #ffffff !important; border: none; padding: 9px; font-size: 12px; font-weight: bold; border-radius: 6px; cursor: pointer; text-transform: uppercase; }
 
         @media print {
-            .ocultar-no-pdf, .tela-login, .modal-foto, .bloco-topo-fixo, .barra-abas, .barra-pagamentos-fixa, .btn-pdf, .btn-logout, .rodape-lista-limpeza, .btn-limpar-mes, .secao-fotos, .resumo-semana { display: none !important; }
+            .ocultar-no-pdf, .tela-login, .modal-foto, .bloco-topo-fixo, .barra-abas, .barra-pagamentos-fixa, .btn-pdf, .btn-logout, .bloco-rodape-lista, .btn-limpar-mes, .secao-fotos, .resumo-semana { display: none !important; }
             body { padding-bottom: 10px !important; background: #ffffff !important; color: #000000 !important; }
             .aba-detalhes { display: block !important; border: 1px solid #ccc !important; }
         }
@@ -349,8 +431,17 @@
 
     <div id="aba-lancamentos">
         <div class="lista-pontos" id="lista-pontos"></div>
-        <div class="topo rodape-lista-limpeza">
-            <button type="button" class="btn-limpar-mes" onclick="limparMesAtual()">🧹 Limpar Lançamentos do Mês</button>
+
+        <div class="bloco-rodape-lista">
+            <div class="card-soma-semanas" id="card-soma-semanas">
+                <div class="card-soma-semanas-cabecalho">Soma das Semanas do Mês</div>
+                <div class="lista-soma-semanas" id="lista-soma-semanas"></div>
+                <div class="total-geral-semanas" id="total-geral-semanas"></div>
+            </div>
+
+            <div class="topo rodape-lista-limpeza">
+                <button type="button" class="btn-limpar-mes" onclick="limparMesAtual()">🧹 Limpar Lançamentos do Mês</button>
+            </div>
         </div>
     </div>
 
@@ -1081,7 +1172,14 @@
             }
         }
 
-        // Atualiza os blocos de soma por semana
+        // Atualiza os blocos de soma por semana e o card consolidado ao final da lista
+        let htmlCardListaSemanas = '';
+        let somaGeralTrabMin = 0;
+        let somaGeralExtraMin = 0;
+        let somaGeralNotMin = 0;
+        let somaGeralFolgaVal = 0;
+        let somaGeralDias = 0;
+
         for (let i = 1; i <= 31; i++) {
             let resSem = document.getElementById(`resumo-semana-${i}`);
             if (!resSem || resSem.style.display === 'none') continue;
@@ -1102,6 +1200,12 @@
                 }
             }
 
+            somaGeralTrabMin += semTrabMin;
+            somaGeralExtraMin += semExtraMin;
+            somaGeralNotMin += semNotMin;
+            somaGeralFolgaVal += semFolgaVal;
+            somaGeralDias += semDias;
+
             let dIniFmt = dIni < 10 ? '0' + dIni : dIni;
             let dFimFmt = dFim < 10 ? '0' + dFim : dFim;
 
@@ -1118,6 +1222,38 @@
                 </div>
             `;
             resSem.innerHTML = htmlSem;
+
+            htmlCardListaSemanas += `
+                <div class="linha-soma-semana">
+                    <div class="linha-soma-semana-topo">
+                        <span>Semana ${semNum} (${dIniFmt}–${dFimFmt})</span>
+                        <span>${semDias} ${semDias === 1 ? 'dia' : 'dias'}</span>
+                    </div>
+                    <div class="linha-soma-semana-valores">
+                        <span class="sem-trab">Trab.: ${minutesParaTexto(semTrabMin)}</span>
+                        <span class="sem-extra">Extras: ${minutesParaTexto(semExtraMin)}</span>
+                        <span class="sem-noturno">Not.: ${minutesParaTexto(semNotMin)}</span>
+                        ${semFolgaVal > 0 ? `<span class="sem-folga">Folgas/Fer.: ${formatarBRL(semFolgaVal)}</span>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        const elListaSomaSemanas = document.getElementById('lista-soma-semanas');
+        const elTotalGeralSemanas = document.getElementById('total-geral-semanas');
+        if (elListaSomaSemanas) {
+            elListaSomaSemanas.innerHTML = htmlCardListaSemanas;
+        }
+        if (elTotalGeralSemanas) {
+            elTotalGeralSemanas.innerHTML = `
+                <div class="total-geral-semanas-titulo">Total Somado das Semanas (${somaGeralDias} ${somaGeralDias === 1 ? 'dia' : 'dias'})</div>
+                <div class="total-geral-semanas-valores">
+                    <span>Trab.: ${minutesParaTexto(somaGeralTrabMin)}</span>
+                    <span>Extras: ${minutesParaTexto(somaGeralExtraMin)}</span>
+                    <span>Not.: ${minutesParaTexto(somaGeralNotMin)}</span>
+                    ${somaGeralFolgaVal > 0 ? `<span>Folgas/Fer.: ${formatarBRL(somaGeralFolgaVal)}</span>` : ''}
+                </div>
+            `;
         }
 
         let dsr = 0, prop = obterDiasUteisEDomingosDoMes();
