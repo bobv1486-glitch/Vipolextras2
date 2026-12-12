@@ -88,7 +88,7 @@
         .info-campo input.editavel-perfil.curto { width: 54px; flex: none; text-align: center; }
         .info-campo input.editavel-perfil.salario-input { width: 115px; flex: none; text-align: right; color: #22c55e !important; }
         .btn-logout { background: transparent; color: #f87171; border: 1px solid #7f1d1d; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; cursor: pointer; text-transform: uppercase; margin-left: auto; }
-        .rodape-lista-limpeza { margin-top: 12px; margin-bottom: 12px; display: flex; justify-content: center; width: 100%; max-width: 480px; margin-left: auto; margin-right: auto; }
+        .rodape-lista-limpeza { margin-top: 12px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; justify-content: center; width: 100%; max-width: 480px; margin-left: auto; margin-right: auto; }
         .btn-limpar-mes {
             width: 100%; background: #18181c; color: #fbbf24; border: 1px solid #78350f;
             padding: 10px 12px; border-radius: 8px; font-size: 11px; font-weight: bold;
@@ -386,6 +386,7 @@
     <div id="aba-lancamentos">
         <div class="lista-pontos" id="lista-pontos"></div>
         <div class="topo rodape-lista-limpeza">
+            <button type="button" class="btn-pdf" onclick="abrirTelaImpressaoPDF()">Gerar Relatório PDF</button>
             <button type="button" class="btn-limpar-mes" onclick="limparMesAtual()">🧹 Limpar Lançamentos do Mês</button>
         </div>
     </div>
@@ -589,7 +590,6 @@
         return "R$ " + (parseFloat(valor) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    // Converte intervalo digitado como "1:30" (90 min), "0:30" (30 min), "1:00" (60 min) ou "90" (90 min) para minutos inteiros
     function intervaloParaMinutos(val, padraoSeVazio = 0) {
         if (val === null || val === undefined) return padraoSeVazio;
         let s = String(val).trim();
