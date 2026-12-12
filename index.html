@@ -88,89 +88,7 @@
         .info-campo input.editavel-perfil.curto { width: 54px; flex: none; text-align: center; }
         .info-campo input.editavel-perfil.salario-input { width: 115px; flex: none; text-align: right; color: #22c55e !important; }
         .btn-logout { background: transparent; color: #f87171; border: 1px solid #7f1d1d; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: bold; cursor: pointer; text-transform: uppercase; margin-left: auto; }
-
-        .bloco-rodape-lista {
-            width: 100%;
-            max-width: 480px;
-            margin: 12px auto 12px auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .card-soma-semanas {
-            background: #18181c !important;
-            border: 1px solid #2d2d34;
-            border-radius: 10px;
-            padding: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .card-soma-semanas-cabecalho {
-            font-size: 11px;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: #dae5f0;
-            letter-spacing: 0.4px;
-            padding-bottom: 5px;
-            border-bottom: 1px solid #27272a;
-        }
-        .lista-soma-semanas {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .linha-soma-semana {
-            background: #121214;
-            border: 1px solid #232329;
-            border-radius: 7px;
-            padding: 6px 8px;
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-        .linha-soma-semana-topo {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 10px;
-            font-weight: bold;
-            color: #93c5fd;
-        }
-        .linha-soma-semana-valores {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px 10px;
-            font-size: 11px;
-            font-weight: bold;
-        }
-        .total-geral-semanas {
-            background: #1a365d;
-            border: 1px solid #3b82f6;
-            border-radius: 8px;
-            padding: 8px 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .total-geral-semanas-titulo {
-            font-size: 10px;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: #dbeafe;
-            letter-spacing: 0.4px;
-        }
-        .total-geral-semanas-valores {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px 10px;
-            font-size: 11px;
-            font-weight: 900;
-            color: #ffffff;
-        }
-
-        .rodape-lista-limpeza { margin-top: 0; margin-bottom: 0; display: flex; justify-content: center; }
+        .rodape-lista-limpeza { margin-top: 12px; margin-bottom: 12px; display: flex; justify-content: center; width: 100%; max-width: 480px; margin-left: auto; margin-right: auto; }
         .btn-limpar-mes {
             width: 100%; background: #18181c; color: #fbbf24; border: 1px solid #78350f;
             padding: 10px 12px; border-radius: 8px; font-size: 11px; font-weight: bold;
@@ -194,7 +112,6 @@
         .v-feriado { color: #38bdf8 !important; }
         .v-money { color: #ffffff !important; }
 
-        /* Faixa de resumo por semana */
         .resumo-semana {
             background: #14171f !important;
             border: 1px solid #2a3446;
@@ -238,6 +155,7 @@
         }
 
         .inputs-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+        .inputs-row-intervalos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
         .inputs-row-extra { display: grid; grid-template-columns: 1fr; gap: 6px; border-top: 1px dashed #232329; padding-top: 6px; }
         .campo { display: flex; flex-direction: column; gap: 4px; }
         .campo label { font-size: 10px; font-weight: bold; color: #71717a !important; text-transform: uppercase; text-align: center; }
@@ -282,9 +200,13 @@
 
         .aba-detalhes {
             display: none; max-width: 480px; margin: 0 auto;
+            flex-direction: column; gap: 12px;
+        }
+        .aba-detalhes.ativa { display: flex; }
+
+        .card-secao-detalhe {
             background: #18181c; border: 1px solid #2d2d34; border-radius: 10px; padding: 12px;
         }
-        .aba-detalhes.ativa { display: block; }
         .titulo-secao-detalhe {
             font-size: 12px; font-weight: 800; text-transform: uppercase;
             color: #dae5f0; margin-bottom: 8px; padding-bottom: 4px;
@@ -312,10 +234,41 @@
         .caixa-total-final {
             background: #1a365d !important; color: #ffffff !important;
             padding: 8px 10px; border-radius: 6px; display: flex;
-            justify-content: space-between; align-items: center; margin-bottom: 12px;
+            justify-content: space-between; align-items: center; margin-bottom: 0;
         }
         .caixa-total-final span:first-child { font-size: 11px; font-weight: bold; }
         .caixa-total-final span:last-child { font-size: 14px; font-weight: 950; text-align: right; }
+
+        .lista-soma-semanas-detalhe {
+            display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px;
+        }
+        .linha-semana-detalhe {
+            background: #121214; border: 1px solid #27272a; border-radius: 6px;
+            padding: 7px 9px; display: flex; flex-direction: column; gap: 4px;
+        }
+        .linha-semana-detalhe-topo {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 11px; font-weight: 800; color: #dae5f0;
+        }
+        .linha-semana-detalhe-topo span:last-child {
+            font-size: 10px; color: #94a3b8;
+        }
+        .linha-semana-detalhe-valores {
+            display: flex; flex-wrap: wrap; gap: 6px 10px;
+            font-size: 11px; font-weight: bold;
+        }
+        .caixa-total-semanas-detalhe {
+            background: #1a365d; border: 1px solid #3b82f6; border-radius: 6px;
+            padding: 8px 10px; display: flex; flex-direction: column; gap: 4px;
+        }
+        .caixa-total-semanas-detalhe-topo {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 10px; font-weight: 800; text-transform: uppercase; color: #dbeafe;
+        }
+        .caixa-total-semanas-detalhe-valores {
+            display: flex; flex-wrap: wrap; gap: 6px 12px;
+            font-size: 12px; font-weight: 900; color: #ffffff;
+        }
 
         .tabela-espelho {
             display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px;
@@ -340,9 +293,10 @@
         .btn-pdf { width: 100%; background-color: #10b981 !important; color: #ffffff !important; border: none; padding: 9px; font-size: 12px; font-weight: bold; border-radius: 6px; cursor: pointer; text-transform: uppercase; }
 
         @media print {
-            .ocultar-no-pdf, .tela-login, .modal-foto, .bloco-topo-fixo, .barra-abas, .barra-pagamentos-fixa, .btn-pdf, .btn-logout, .bloco-rodape-lista, .btn-limpar-mes, .secao-fotos, .resumo-semana { display: none !important; }
+            .ocultar-no-pdf, .tela-login, .modal-foto, .bloco-topo-fixo, .barra-abas, .barra-pagamentos-fixa, .btn-pdf, .btn-logout, .rodape-lista-limpeza, .btn-limpar-mes, .secao-fotos, .resumo-semana { display: none !important; }
             body { padding-bottom: 10px !important; background: #ffffff !important; color: #000000 !important; }
-            .aba-detalhes { display: block !important; border: 1px solid #ccc !important; }
+            .aba-detalhes { display: flex !important; }
+            .card-secao-detalhe { border: 1px solid #ccc !important; }
         }
     </style>
 </head>
@@ -431,80 +385,81 @@
 
     <div id="aba-lancamentos">
         <div class="lista-pontos" id="lista-pontos"></div>
-
-        <div class="bloco-rodape-lista">
-            <div class="card-soma-semanas" id="card-soma-semanas">
-                <div class="card-soma-semanas-cabecalho">Soma das Semanas do Mês</div>
-                <div class="lista-soma-semanas" id="lista-soma-semanas"></div>
-                <div class="total-geral-semanas" id="total-geral-semanas"></div>
-            </div>
-
-            <div class="topo rodape-lista-limpeza">
-                <button type="button" class="btn-limpar-mes" onclick="limparMesAtual()">🧹 Limpar Lançamentos do Mês</button>
-            </div>
+        <div class="topo rodape-lista-limpeza">
+            <button type="button" class="btn-limpar-mes" onclick="limparMesAtual()">🧹 Limpar Lançamentos do Mês</button>
         </div>
     </div>
 
     <div id="aba-detalhes" class="aba-detalhes">
-        <div class="titulo-secao-detalhe">Resumo Completo do Mês</div>
-        <div class="resumo-conteudo">
-            <div class="resumo-item"><span>Total Mês</span><input type="text" id="total-dias-trab" readonly value="0 dias"></div>
-            <div class="resumo-item"><span>Salário Base</span><input type="text" id="resumo-salario-base" readonly value="R$ 3.143,00"></div>
-            <div class="resumo-item"><span>Vale (40% Dia 20)</span><input type="text" id="resumo-vale" readonly value="R$ 1.257,20" style="color:#f87171 !important;"></div>
-            
-            <div class="resumo-item"><span>Extras (Relógio)</span><input type="text" id="resumo-horas-banco" readonly value="0:00" style="color: #22c55e !important;"></div>
-            <div class="resumo-item"><span>Folgas / Feriados</span><input type="text" id="resumo-folgas-reais" readonly value="R$ 0,00" style="color: #facc15 !important;"></div>
-            <div class="resumo-item"><span>Horas Extras (R$)</span><input type="text" id="resumo-extras-reais" readonly value="R$ 0,00" style="color: #22c55e !important;"></div>
-            
-            <div class="resumo-item"><span>Reflexo DSR</span><input type="text" id="resumo-dsr" readonly value="R$ 0,00" style="color: #22c55e !important;"></div>
-            <div class="resumo-item"><span>Adic. Noturno</span><input type="text" id="resumo-adicional-noturno" readonly value="R$ 0,00" style="color: #22c55e !important;"></div>
-            <div class="resumo-item"><span>INSS (Desconto)</span><input type="text" id="resumo-inss" readonly value="R$ 0,00" class="desconto-imposto"></div>
-            
-            <div class="resumo-item"><span>IRRF (Desconto)</span><input type="text" id="resumo-irrf" readonly value="R$ 0,00" class="desconto-imposto"></div>
-            <div class="resumo-item"><span>Comissão 3%</span><input type="text" id="resumo-comissao-3porcento" readonly value="R$ 0,00" style="color: #38bdf8 !important;"></div>
-            <div class="resumo-item"><span>Outros Desc. (Conf/Cesta)</span><input type="text" id="input-desc-extras" class="editavel" placeholder="0.00" oninput="salvarEDigitar()"></div>
-        </div>
+        <div class="card-secao-detalhe">
+            <div class="titulo-secao-detalhe">Resumo Completo do Mês</div>
+            <div class="resumo-conteudo">
+                <div class="resumo-item"><span>Total Mês</span><input type="text" id="total-dias-trab" readonly value="0 dias"></div>
+                <div class="resumo-item"><span>Salário Base</span><input type="text" id="resumo-salario-base" readonly value="R$ 3.143,00"></div>
+                <div class="resumo-item"><span>Vale (40% Dia 20)</span><input type="text" id="resumo-vale" readonly value="R$ 1.257,20" style="color:#f87171 !important;"></div>
+                
+                <div class="resumo-item"><span>Extras (Relógio)</span><input type="text" id="resumo-horas-banco" readonly value="0:00" style="color: #22c55e !important;"></div>
+                <div class="resumo-item"><span>Folgas / Feriados</span><input type="text" id="resumo-folgas-reais" readonly value="R$ 0,00" style="color: #facc15 !important;"></div>
+                <div class="resumo-item"><span>Horas Extras (R$)</span><input type="text" id="resumo-extras-reais" readonly value="R$ 0,00" style="color: #22c55e !important;"></div>
+                
+                <div class="resumo-item"><span>Reflexo DSR</span><input type="text" id="resumo-dsr" readonly value="R$ 0,00" style="color: #22c55e !important;"></div>
+                <div class="resumo-item"><span>Adic. Noturno</span><input type="text" id="resumo-adicional-noturno" readonly value="R$ 0,00" style="color: #22c55e !important;"></div>
+                <div class="resumo-item"><span>INSS (Desconto)</span><input type="text" id="resumo-inss" readonly value="R$ 0,00" class="desconto-imposto"></div>
+                
+                <div class="resumo-item"><span>IRRF (Desconto)</span><input type="text" id="resumo-irrf" readonly value="R$ 0,00" class="desconto-imposto"></div>
+                <div class="resumo-item"><span>Comissão 3%</span><input type="text" id="resumo-comissao-3porcento" readonly value="R$ 0,00" style="color: #38bdf8 !important;"></div>
+                <div class="resumo-item"><span>Outros Desc. (Conf/Cesta)</span><input type="text" id="input-desc-extras" class="editavel" placeholder="0.00" oninput="salvarEDigitar()"></div>
+            </div>
 
-        <div class="caixa-total-final">
-            <span>TOTAL LÍQUIDO + BENEFÍCIOS:</span>
-            <span id="txt-total-final">R$ 0,00</span>
-        </div>
-
-        <div class="titulo-secao-detalhe">Conferência com Espelho / Holerite</div>
-        <div class="tabela-espelho">
-            <div class="linha-espelho linha-espelho-cabecalho">
-                <span>Rubrica</span>
-                <span style="text-align:right;">Espelho (R$)</span>
-                <span style="text-align:right;">Diferença</span>
-            </div>
-            <div class="linha-espelho">
-                <span>Horas Extras</span>
-                <input type="text" inputmode="decimal" id="esp-extras" placeholder="0.00" oninput="salvarEDigitar()">
-                <span id="diff-extras" class="diff-valor">R$ 0,00</span>
-            </div>
-            <div class="linha-espelho">
-                <span>Folgas / Feriados</span>
-                <input type="text" inputmode="decimal" id="esp-folgas" placeholder="0.00" oninput="salvarEDigitar()">
-                <span id="diff-folgas" class="diff-valor">R$ 0,00</span>
-            </div>
-            <div class="linha-espelho">
-                <span>Adic. Noturno</span>
-                <input type="text" inputmode="decimal" id="esp-noturno" placeholder="0.00" oninput="salvarEDigitar()">
-                <span id="diff-noturno" class="diff-valor">R$ 0,00</span>
-            </div>
-            <div class="linha-espelho">
-                <span>Reflexo DSR</span>
-                <input type="text" inputmode="decimal" id="esp-dsr" placeholder="0.00" oninput="salvarEDigitar()">
-                <span id="diff-dsr" class="diff-valor">R$ 0,00</span>
-            </div>
-            <div class="linha-espelho">
-                <span>Líquido Dia 05</span>
-                <input type="text" inputmode="decimal" id="esp-dia05" placeholder="0.00" oninput="salvarEDigitar()">
-                <span id="diff-dia05" class="diff-valor">R$ 0,00</span>
+            <div class="caixa-total-final">
+                <span>TOTAL LÍQUIDO + BENEFÍCIOS:</span>
+                <span id="txt-total-final">R$ 0,00</span>
             </div>
         </div>
 
-        <button type="button" class="btn-pdf" onclick="abrirTelaImpressaoPDF()">Gerar Relatório PDF</button>
+        <div class="card-secao-detalhe" id="card-soma-semanas-detalhe">
+            <div class="titulo-secao-detalhe">Soma das Semanas</div>
+            <div class="lista-soma-semanas-detalhe" id="lista-soma-semanas-detalhe"></div>
+            <div class="caixa-total-semanas-detalhe" id="total-geral-semanas-detalhe"></div>
+        </div>
+
+        <div class="card-secao-detalhe">
+            <div class="titulo-secao-detalhe">Conferência com Espelho / Holerite</div>
+            <div class="tabela-espelho">
+                <div class="linha-espelho linha-espelho-cabecalho">
+                    <span>Rubrica</span>
+                    <span style="text-align:right;">Espelho (R$)</span>
+                    <span style="text-align:right;">Diferença</span>
+                </div>
+                <div class="linha-espelho">
+                    <span>Horas Extras</span>
+                    <input type="text" inputmode="decimal" id="esp-extras" placeholder="0.00" oninput="salvarEDigitar()">
+                    <span id="diff-extras" class="diff-valor">R$ 0,00</span>
+                </div>
+                <div class="linha-espelho">
+                    <span>Folgas / Feriados</span>
+                    <input type="text" inputmode="decimal" id="esp-folgas" placeholder="0.00" oninput="salvarEDigitar()">
+                    <span id="diff-folgas" class="diff-valor">R$ 0,00</span>
+                </div>
+                <div class="linha-espelho">
+                    <span>Adic. Noturno</span>
+                    <input type="text" inputmode="decimal" id="esp-noturno" placeholder="0.00" oninput="salvarEDigitar()">
+                    <span id="diff-noturno" class="diff-valor">R$ 0,00</span>
+                </div>
+                <div class="linha-espelho">
+                    <span>Reflexo DSR</span>
+                    <input type="text" inputmode="decimal" id="esp-dsr" placeholder="0.00" oninput="salvarEDigitar()">
+                    <span id="diff-dsr" class="diff-valor">R$ 0,00</span>
+                </div>
+                <div class="linha-espelho">
+                    <span>Líquido Dia 05</span>
+                    <input type="text" inputmode="decimal" id="esp-dia05" placeholder="0.00" oninput="salvarEDigitar()">
+                    <span id="diff-dia05" class="diff-valor">R$ 0,00</span>
+                </div>
+            </div>
+
+            <button type="button" class="btn-pdf" onclick="abrirTelaImpressaoPDF()">Gerar Relatório PDF</button>
+        </div>
     </div>
 
     <div class="barra-pagamentos-fixa">
@@ -632,6 +587,24 @@
 
     function formatarBRL(valor) {
         return "R$ " + (parseFloat(valor) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // Converte intervalo digitado como "1:30" (90 min), "0:30" (30 min), "1:00" (60 min) ou "90" (90 min) para minutos inteiros
+    function intervaloParaMinutos(val, padraoSeVazio = 0) {
+        if (val === null || val === undefined) return padraoSeVazio;
+        let s = String(val).trim();
+        if (s === "") return padraoSeVazio;
+
+        if (s.includes(':')) {
+            let partes = s.split(':');
+            let h = parseInt(partes[0], 10) || 0;
+            let m = parseInt(partes[1], 10) || 0;
+            return Math.max(0, h * 60 + m);
+        }
+
+        let num = parseFloat(s.replace(',', '.'));
+        if (isNaN(num) || num < 0) return padraoSeVazio;
+        return Math.round(num);
     }
 
     function atualizarLinhaDiferenca(idSpan, valorApp, idInputEspelho) {
@@ -834,8 +807,9 @@
                 card.classList.remove('folga-vendida-card', 'feriado-card', 'hoje-destaque');
                 card.querySelector('.sel-tipo-dia').value = "NORMAL";
                 card.querySelector('.in-entrada').value = "";
-                card.querySelector('.in-janta').value = "60";
+                card.querySelector('.in-janta').value = "1:00";
                 card.querySelector('.in-saida').value = "";
+                card.querySelector('.in-parada').value = "";
                 card.querySelector('.in-dinheiro-dia').value = "";
 
                 let txtR = card.querySelector('.id-extra-relogio');
@@ -894,10 +868,11 @@
                 </div>
                 <div class="inputs-row">
                     <div class="campo"><label>Entrada</label><input type="text" class="in-entrada" placeholder="03:25" oninput="salvarEDigitar()"></div>
-                    <div class="campo"><label>Minutos Janta</label><input type="text" class="in-janta" placeholder="60" oninput="salvarEDigitar()"></div>
-                    <div class="campo"><label>Saída</label><input type="text" class="in-saida" placeholder="12:05" oninput="salvarEDigitar()"></div>
+                    <div class="campo"><label>Almoço / Ref.</label><input type="text" class="in-janta" placeholder="1:00" oninput="salvarEDigitar()"></div>
+                    <div class="campo"><label>Saída</label><input type="text" class="in-saida" placeholder="19:30" oninput="salvarEDigitar()"></div>
                 </div>
-                <div class="inputs-row-extra">
+                <div class="inputs-row-intervalos">
+                    <div class="campo"><label>Parada / Troca Linha</label><input type="text" class="in-parada" placeholder="0:00 / 1:00" oninput="salvarEDigitar()"></div>
                     <div class="campo"><label>Dinheiro Recebido (R$)</label><input type="text" class="in-dinheiro-dia" placeholder="0.00" oninput="salvarEDigitar()"></div>
                 </div>
                 <div class="secao-fotos">
@@ -1005,7 +980,6 @@
             if (badge) badge.innerText = `Dia ${i < 10 ? '0'+i : i} - ${DIAS_DA_SEMANA_NOMES[d.getDay()]}`;
         }
 
-        // Posiciona a faixa de resumo semanal após cada Sábado (getDay() === 6) ou no último dia do mês
         let numeroSemana = 1;
         let inicioSemana = 1;
         for (let i = 1; i <= ultimoDiaValido; i++) {
@@ -1070,7 +1044,6 @@
 
         let totalMinExtras = 0, ganhoExtras = 0, ganhoFolgasFeriados = 0, ganhoNoturno = 0, diasTrab = 0, totalDinheiro = 0;
 
-        // Acumuladores por dia para montar os resumos semanais
         let resumoPorDia = {};
 
         for (let i = 1; i <= 31; i++) {
@@ -1091,8 +1064,10 @@
             card.classList.toggle('folga-vendida-card', tipoDia === 'FOLGA_VENDIDA');
             card.classList.toggle('feriado-card', tipoDia === 'FERIADO_60_1DIA');
 
-            let jan = parseInt(card.querySelector('.in-janta').value, 10);
-            if (isNaN(jan)) jan = 60;
+            let almocoMin = intervaloParaMinutos(card.querySelector('.in-janta').value, 0);
+            let paradaMin = intervaloParaMinutos(card.querySelector('.in-parada').value, 0);
+            let intervaloTotalMin = almocoMin + paradaMin;
+
             let dinVal = parseMoedaInput(card.querySelector('.in-dinheiro-dia').value);
             totalDinheiro += dinVal;
 
@@ -1115,7 +1090,7 @@
                 ganhoNoturno += (tempos.noturnos / 60) * AD_NOT_HORA;
                 resumoPorDia[i].notMin = tempos.noturnos;
 
-                let efetivo = Math.max(0, (tempos.diurnos + tempos.noturnos) - jan);
+                let efetivo = Math.max(0, (tempos.diurnos + tempos.noturnos) - intervaloTotalMin);
                 resumoPorDia[i].trabMin = efetivo;
 
                 if (tipoDia === 'FERIADO_60_1DIA') {
@@ -1172,8 +1147,7 @@
             }
         }
 
-        // Atualiza os blocos de soma por semana e o card consolidado ao final da lista
-        let htmlCardListaSemanas = '';
+        let htmlCardDetalheSemanas = '';
         let somaGeralTrabMin = 0;
         let somaGeralExtraMin = 0;
         let somaGeralNotMin = 0;
@@ -1223,13 +1197,13 @@
             `;
             resSem.innerHTML = htmlSem;
 
-            htmlCardListaSemanas += `
-                <div class="linha-soma-semana">
-                    <div class="linha-soma-semana-topo">
-                        <span>Semana ${semNum} (${dIniFmt}–${dFimFmt})</span>
+            htmlCardDetalheSemanas += `
+                <div class="linha-semana-detalhe">
+                    <div class="linha-semana-detalhe-topo">
+                        <span>Semana ${semNum} (Dias ${dIniFmt} a ${dFimFmt})</span>
                         <span>${semDias} ${semDias === 1 ? 'dia' : 'dias'}</span>
                     </div>
-                    <div class="linha-soma-semana-valores">
+                    <div class="linha-semana-detalhe-valores">
                         <span class="sem-trab">Trab.: ${minutesParaTexto(semTrabMin)}</span>
                         <span class="sem-extra">Extras: ${minutesParaTexto(semExtraMin)}</span>
                         <span class="sem-noturno">Not.: ${minutesParaTexto(semNotMin)}</span>
@@ -1239,15 +1213,18 @@
             `;
         }
 
-        const elListaSomaSemanas = document.getElementById('lista-soma-semanas');
-        const elTotalGeralSemanas = document.getElementById('total-geral-semanas');
-        if (elListaSomaSemanas) {
-            elListaSomaSemanas.innerHTML = htmlCardListaSemanas;
+        const elListaSomaDetalhe = document.getElementById('lista-soma-semanas-detalhe');
+        const elTotalGeralDetalhe = document.getElementById('total-geral-semanas-detalhe');
+        if (elListaSomaDetalhe) {
+            elListaSomaDetalhe.innerHTML = htmlCardDetalheSemanas;
         }
-        if (elTotalGeralSemanas) {
-            elTotalGeralSemanas.innerHTML = `
-                <div class="total-geral-semanas-titulo">Total Somado das Semanas (${somaGeralDias} ${somaGeralDias === 1 ? 'dia' : 'dias'})</div>
-                <div class="total-geral-semanas-valores">
+        if (elTotalGeralDetalhe) {
+            elTotalGeralDetalhe.innerHTML = `
+                <div class="caixa-total-semanas-detalhe-topo">
+                    <span>Soma Total das Semanas</span>
+                    <span>${somaGeralDias} ${somaGeralDias === 1 ? 'dia' : 'dias'}</span>
+                </div>
+                <div class="caixa-total-semanas-detalhe-valores">
                     <span>Trab.: ${minutesParaTexto(somaGeralTrabMin)}</span>
                     <span>Extras: ${minutesParaTexto(somaGeralExtraMin)}</span>
                     <span>Not.: ${minutesParaTexto(somaGeralNotMin)}</span>
@@ -1370,6 +1347,7 @@
                         ent: card.querySelector('.in-entrada').value,
                         jan: card.querySelector('.in-janta').value,
                         sai: card.querySelector('.in-saida').value,
+                        parada: card.querySelector('.in-parada').value,
                         din: card.querySelector('.in-dinheiro-dia').value,
                         fotFrente: document.getElementById(`prev-frente-${i}`).dataset.url || '',
                         fotVerso: document.getElementById(`prev-verso-${i}`).dataset.url || ''
@@ -1477,8 +1455,9 @@
                             let info = d.dias[i-1];
                             card.querySelector('.sel-tipo-dia').value = info.tipoDia || "NORMAL";
                             card.querySelector('.in-entrada').value = info.ent || "";
-                            card.querySelector('.in-janta').value = info.jan || "60";
+                            card.querySelector('.in-janta').value = info.jan !== undefined ? info.jan : "1:00";
                             card.querySelector('.in-saida').value = info.sai || "";
+                            card.querySelector('.in-parada').value = info.parada || "";
                             card.querySelector('.in-dinheiro-dia').value = info.din || "";
                             
                             if (info.fotFrente) {
