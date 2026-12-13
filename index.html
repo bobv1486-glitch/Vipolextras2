@@ -156,7 +156,6 @@
 
         .inputs-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
         .inputs-row-intervalos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
-        .inputs-row-extra { display: grid; grid-template-columns: 1fr; gap: 6px; border-top: 1px dashed #232329; padding-top: 6px; }
         .campo { display: flex; flex-direction: column; gap: 4px; }
         .campo label { font-size: 10px; font-weight: bold; color: #71717a !important; text-transform: uppercase; text-align: center; }
         .campo input { width: 100%; padding: 8px 4px; border: 1px solid #2d2d34; border-radius: 6px; font-size: 14px; text-align: center; outline: none; background: #121214 !important; font-weight: bold; color: #ffffff !important; }
@@ -234,10 +233,24 @@
         .caixa-total-final {
             background: #1a365d !important; color: #ffffff !important;
             padding: 8px 10px; border-radius: 6px; display: flex;
-            justify-content: space-between; align-items: center; margin-bottom: 0;
+            justify-content: space-between; align-items: center; margin-bottom: 6px;
         }
         .caixa-total-final span:first-child { font-size: 11px; font-weight: bold; }
         .caixa-total-final span:last-child { font-size: 14px; font-weight: 950; text-align: right; }
+
+        .subfaixa-totais-recibo {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px;
+        }
+        .box-subtotal-recibo {
+            background: #121214; border: 1px solid #27272a; border-radius: 6px;
+            padding: 6px 8px; display: flex; flex-direction: column; gap: 2px;
+        }
+        .box-subtotal-recibo span:first-child {
+            font-size: 9px; font-weight: bold; text-transform: uppercase; color: #94a3b8;
+        }
+        .box-subtotal-recibo span:last-child {
+            font-size: 12px; font-weight: 800; color: #e2e8f0;
+        }
 
         .lista-soma-semanas-detalhe {
             display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px;
@@ -270,22 +283,48 @@
             font-size: 12px; font-weight: 900; color: #ffffff;
         }
 
+        .grade-itens-holerite {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;
+        }
+        .campo-item-holerite {
+            background: #121214; border: 1px solid #27272a; border-radius: 6px;
+            padding: 6px 8px; display: flex; flex-direction: column; gap: 4px;
+        }
+        .campo-item-holerite label {
+            font-size: 9px; font-weight: bold; text-transform: uppercase; color: #94a3b8;
+        }
+        .campo-item-holerite input {
+            width: 100%; background: #18181c; border: 1px solid #2d2d34; border-radius: 4px;
+            padding: 4px 6px; color: #ffffff; font-size: 11px; font-weight: bold; text-align: right; outline: none;
+        }
+        .resumo-fechamento-holerite {
+            background: #121214; border: 1px solid #2a3446; border-radius: 6px;
+            padding: 8px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 5px;
+            font-size: 11px;
+        }
+        .linha-fechamento-holerite {
+            display: flex; justify-content: space-between; align-items: center; gap: 6px;
+        }
+        .linha-fechamento-holerite span:first-child { color: #94a3b8; font-weight: bold; }
+        .linha-fechamento-holerite span:last-child { font-weight: 800; color: #ffffff; }
+
         .tabela-espelho {
             display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px;
         }
         .linha-espelho {
-            display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 6px; align-items: center;
-            background: #121214; border: 1px solid #27272a; border-radius: 6px; padding: 6px 8px;
+            display: grid; grid-template-columns: 1.15fr 0.95fr 0.95fr 1fr; gap: 5px; align-items: center;
+            background: #121214; border: 1px solid #27272a; border-radius: 6px; padding: 6px 7px;
             font-size: 11px;
         }
         .linha-espelho-cabecalho {
-            background: transparent; border: none; color: #94a3b8; font-size: 10px;
-            font-weight: bold; text-transform: uppercase; padding: 2px 8px;
+            background: transparent; border: none; color: #94a3b8; font-size: 9px;
+            font-weight: bold; text-transform: uppercase; padding: 2px 7px;
         }
         .linha-espelho input {
             width: 100%; background: #18181c; border: 1px solid #2d2d34; border-radius: 4px;
-            padding: 4px 6px; color: #ffffff; font-size: 11px; font-weight: bold; text-align: right; outline: none;
+            padding: 4px 5px; color: #ffffff; font-size: 11px; font-weight: bold; text-align: right; outline: none;
         }
+        .app-valor-col { text-align: right; font-weight: bold; font-size: 11px; color: #cbd5e1; }
         .diff-valor { text-align: right; font-weight: bold; font-size: 11px; }
         .diff-ok { color: #22c55e; }
         .diff-alerta { color: #fbbf24; }
@@ -306,8 +345,8 @@
         <div class="box-login">
             <h2>Acesso ao Cartão</h2>
             <p>Identifique-se para carregar suas horas</p>
-            <div class="campo-login"><label>Nome Completo</label><input type="text" id="login-nome" placeholder="Ex: Sergio Silva"></div>
-            <div class="campo-login"><label>Registro (Chapa)</label><input type="number" id="login-chapa" placeholder="Ex: 12345"></div>
+            <div class="campo-login"><label>Nome Completo</label><input type="text" id="login-nome" placeholder="Ex: Carlos Vinicius Oliveira"></div>
+            <div class="campo-login"><label>Registro (Chapa)</label><input type="number" id="login-chapa" placeholder="Ex: 17808"></div>
             <button type="button" id="btn-acessar-painel" class="btn-acessar" onclick="realizarLogin()">Acessar Painel</button>
         </div>
     </div>
@@ -365,12 +404,12 @@
 
                 <div class="info-campo" style="justify-content: space-between;">
                     <span>Salário Base (R$):</span>
-                    <input type="text" inputmode="decimal" id="pref-salario" class="editavel-perfil salario-input" value="3143.00" oninput="aoEditarSalarioManual()">
+                    <input type="text" inputmode="decimal" id="pref-salario" class="editavel-perfil salario-input" value="3395.21" oninput="aoEditarSalarioManual()">
                 </div>
 
                 <div class="info-campo" style="justify-content: space-between;">
                     <span>Filhos Dependentes (IR):</span>
-                    <input type="number" id="pref-filhos" class="editavel-perfil curto" value="0" min="0" oninput="salvarEDigitar()">
+                    <input type="number" id="pref-filhos" class="editavel-perfil curto" value="1" min="0" oninput="salvarEDigitar()">
                     <span>% Folga:</span>
                     <input type="number" id="pref-perc-folga" class="editavel-perfil curto" value="100" min="0" max="200" oninput="salvarEDigitar()">
                 </div>
@@ -393,19 +432,28 @@
 
     <div id="aba-detalhes" class="aba-detalhes">
         <div class="card-secao-detalhe">
-            <div class="titulo-secao-detalhe">Resumo Completo do Mês</div>
+            <div class="titulo-secao-detalhe">Resumo Completo do Mês (Real x Apurado)</div>
             <div class="resumo-conteudo">
-                <div class="resumo-item"><span>Total Mês</span><input type="text" id="total-dias-trab" readonly value="0 dias"></div>
-                <div class="resumo-item"><span>Salário Base</span><input type="text" id="resumo-salario-base" readonly value="R$ 3.143,00"></div>
-                <div class="resumo-item"><span>Vale (40% Dia 20)</span><input type="text" id="resumo-vale" readonly value="R$ 1.257,20" style="color:#f87171 !important;"></div>
+                <div class="resumo-item"><span>Dias Apurados</span><input type="text" id="total-dias-trab" readonly value="0 dias"></div>
+                <div class="resumo-item"><span>Salário Base</span><input type="text" id="resumo-salario-base" readonly value="R$ 3.395,21"></div>
+                <div class="resumo-item">
+                    <span>Adiant. Holerite</span>
+                    <input type="text" inputmode="decimal" id="input-vale-holerite" class="editavel" placeholder="1250.00" oninput="salvarEDigitar()">
+                </div>
                 
-                <div class="resumo-item"><span>Extras (Relógio)</span><input type="text" id="resumo-horas-banco" readonly value="0:00" style="color: #22c55e !important;"></div>
+                <div class="resumo-item"><span>Extras (Ponto)</span><input type="text" id="resumo-horas-banco" readonly value="0:00" style="color: #22c55e !important;"></div>
                 <div class="resumo-item"><span>Folgas / Feriados</span><input type="text" id="resumo-folgas-reais" readonly value="R$ 0,00" style="color: #facc15 !important;"></div>
                 <div class="resumo-item"><span>Horas Extras (R$)</span><input type="text" id="resumo-extras-reais" readonly value="R$ 0,00" style="color: #22c55e !important;"></div>
                 
-                <div class="resumo-item"><span>Reflexo DSR</span><input type="text" id="resumo-dsr" readonly value="R$ 0,00" style="color: #22c55e !important;"></div>
+                <div class="resumo-item">
+                    <span>Reflexo DSR</span>
+                    <input type="text" id="resumo-dsr" readonly value="R$ 0,00" style="color: #22c55e !important;">
+                </div>
                 <div class="resumo-item"><span>Adic. Noturno</span><input type="text" id="resumo-adicional-noturno" readonly value="R$ 0,00" style="color: #22c55e !important;"></div>
-                <div class="resumo-item"><span>INSS (Desconto)</span><input type="text" id="resumo-inss" readonly value="R$ 0,00" class="desconto-imposto"></div>
+                <div class="resumo-item">
+                    <span>INSS Holerite</span>
+                    <input type="text" inputmode="decimal" id="input-inss-holerite" class="editavel" placeholder="490.60" oninput="salvarEDigitar()">
+                </div>
                 
                 <div class="resumo-item"><span>IRRF (Desconto)</span><input type="text" id="resumo-irrf" readonly value="R$ 0,00" class="desconto-imposto"></div>
                 <div class="resumo-item"><span>Comissão 3%</span><input type="text" id="resumo-comissao-3porcento" readonly value="R$ 0,00" style="color: #38bdf8 !important;"></div>
@@ -413,8 +461,80 @@
             </div>
 
             <div class="caixa-total-final">
-                <span>TOTAL LÍQUIDO + BENEFÍCIOS:</span>
+                <span>LÍQUIDO APURADO DIA 05:</span>
                 <span id="txt-total-final">R$ 0,00</span>
+            </div>
+
+            <div class="subfaixa-totais-recibo">
+                <div class="box-subtotal-recibo">
+                    <span>Proventos Apurados (s/ Com.)</span>
+                    <span id="txt-total-proventos-apurado">R$ 0,00</span>
+                </div>
+                <div class="box-subtotal-recibo">
+                    <span>Descontos Totais (c/ Adiant.)</span>
+                    <span id="txt-total-descontos-apurado">R$ 0,00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-secao-detalhe">
+            <div class="titulo-secao-detalhe">Itens do Holerite (Lançamento Real do Recibo)</div>
+            <div class="grade-itens-holerite">
+                <div class="campo-item-holerite">
+                    <label>001 Salário Normal</label>
+                    <input type="text" inputmode="decimal" id="hol-sal-normal" placeholder="3395.21" oninput="salvarEDigitar()">
+                </div>
+                <div class="campo-item-holerite">
+                    <label>003 Horas Extras 50%</label>
+                    <input type="text" inputmode="decimal" id="hol-he-50" placeholder="1425.76" oninput="salvarEDigitar()">
+                </div>
+                <div class="campo-item-holerite">
+                    <label>004 Adicional Noturno</label>
+                    <input type="text" inputmode="decimal" id="hol-ad-noturno" placeholder="158.34" oninput="salvarEDigitar()">
+                </div>
+                <div class="campo-item-holerite">
+                    <label>029 Arredondamento (+)</label>
+                    <input type="text" inputmode="decimal" id="hol-arred-prov" placeholder="0.76" oninput="salvarEDigitar()">
+                </div>
+                <div class="campo-item-holerite">
+                    <label>061 INSS (-)</label>
+                    <input type="text" inputmode="decimal" id="hol-inss" placeholder="490.60" oninput="salvarEDigitar()">
+                </div>
+                <div class="campo-item-holerite">
+                    <label>062 Cont. Confederativa (-)</label>
+                    <input type="text" inputmode="decimal" id="hol-confed" placeholder="76.39" oninput="salvarEDigitar()">
+                </div>
+                <div class="campo-item-holerite">
+                    <label>062 Arredondamento Ant. (-)</label>
+                    <input type="text" inputmode="decimal" id="hol-arred-desc" placeholder="11.00" oninput="salvarEDigitar()">
+                </div>
+                <div class="campo-item-holerite">
+                    <label>067 Adiantamento Mensal (-)</label>
+                    <input type="text" inputmode="decimal" id="hol-adiant" placeholder="1250.00" oninput="salvarEDigitar()">
+                </div>
+                <div class="campo-item-holerite" style="grid-column: span 2;">
+                    <label>Outros Descontos / Ajuste Recibo (-)</label>
+                    <input type="text" inputmode="decimal" id="hol-outros-desc" placeholder="17.08" oninput="salvarEDigitar()">
+                </div>
+            </div>
+
+            <div class="resumo-fechamento-holerite">
+                <div class="linha-fechamento-holerite">
+                    <span>Total Proventos (Holerite):</span>
+                    <span id="hol-total-proventos">R$ 0,00</span>
+                </div>
+                <div class="linha-fechamento-holerite">
+                    <span>Total Descontos (Holerite):</span>
+                    <span id="hol-total-descontos">R$ 0,00</span>
+                </div>
+                <div class="linha-fechamento-holerite">
+                    <span>Líquido a Receber (Holerite):</span>
+                    <span id="hol-liquido-recibo">R$ 0,00</span>
+                </div>
+                <div class="linha-fechamento-holerite">
+                    <span>Diferença (App - Holerite):</span>
+                    <span id="hol-diff-liquido">R$ 0,00</span>
+                </div>
             </div>
         </div>
 
@@ -425,35 +545,41 @@
         </div>
 
         <div class="card-secao-detalhe">
-            <div class="titulo-secao-detalhe">Conferência com Espelho / Holerite</div>
+            <div class="titulo-secao-detalhe">Espelho Real do Holerite (App x Holerite)</div>
             <div class="tabela-espelho">
                 <div class="linha-espelho linha-espelho-cabecalho">
                     <span>Rubrica</span>
-                    <span style="text-align:right;">Espelho (R$)</span>
+                    <span style="text-align:right;">App (R$)</span>
+                    <span style="text-align:right;">Holerite</span>
                     <span style="text-align:right;">Diferença</span>
                 </div>
                 <div class="linha-espelho">
                     <span>Horas Extras</span>
+                    <span id="app-col-extras" class="app-valor-col">R$ 0,00</span>
                     <input type="text" inputmode="decimal" id="esp-extras" placeholder="0.00" oninput="salvarEDigitar()">
                     <span id="diff-extras" class="diff-valor">R$ 0,00</span>
                 </div>
                 <div class="linha-espelho">
                     <span>Folgas / Feriados</span>
+                    <span id="app-col-folgas" class="app-valor-col">R$ 0,00</span>
                     <input type="text" inputmode="decimal" id="esp-folgas" placeholder="0.00" oninput="salvarEDigitar()">
                     <span id="diff-folgas" class="diff-valor">R$ 0,00</span>
                 </div>
                 <div class="linha-espelho">
                     <span>Adic. Noturno</span>
+                    <span id="app-col-noturno" class="app-valor-col">R$ 0,00</span>
                     <input type="text" inputmode="decimal" id="esp-noturno" placeholder="0.00" oninput="salvarEDigitar()">
                     <span id="diff-noturno" class="diff-valor">R$ 0,00</span>
                 </div>
                 <div class="linha-espelho">
                     <span>Reflexo DSR</span>
+                    <span id="app-col-dsr" class="app-valor-col">R$ 0,00</span>
                     <input type="text" inputmode="decimal" id="esp-dsr" placeholder="0.00" oninput="salvarEDigitar()">
                     <span id="diff-dsr" class="diff-valor">R$ 0,00</span>
                 </div>
                 <div class="linha-espelho">
                     <span>Líquido Dia 05</span>
+                    <span id="app-col-dia05" class="app-valor-col">R$ 0,00</span>
                     <input type="text" inputmode="decimal" id="esp-dia05" placeholder="0.00" oninput="salvarEDigitar()">
                     <span id="diff-dia05" class="diff-valor">R$ 0,00</span>
                 </div>
@@ -466,8 +592,8 @@
     <div class="barra-pagamentos-fixa">
         <div class="barra-pagamentos-inner">
             <div class="box-pagamento">
-                <span>Recebido Dia 20 (Vale)</span>
-                <input type="text" id="resumo-vale-principal" readonly value="R$ 1.257,20" style="color:#f87171 !important;">
+                <span>Adiantamento (Vale)</span>
+                <input type="text" id="resumo-vale-principal" readonly value="R$ 0,00" style="color:#f87171 !important;">
             </div>
             <div class="box-pagamento destaque-dia05">
                 <span>A Receber Dia 05</span>
@@ -486,6 +612,8 @@
         messagingSenderId: "1001511250504",
         appId: "1:1001511250504:web:ea7bfab1a5f6e3c50979d0"
     };
+
+    const SALARIO_PADRAO_HOLERITE = "3395.21";
 
     let db = null;
     let storage = null;
@@ -607,9 +735,11 @@
         return Math.round(num);
     }
 
-    function atualizarLinhaDiferenca(idSpan, valorApp, idInputEspelho) {
+    function atualizarLinhaDiferenca(idSpan, idColApp, valorApp, idInputEspelho) {
         const elSpan = document.getElementById(idSpan);
+        const elColApp = document.getElementById(idColApp);
         const elInput = document.getElementById(idInputEspelho);
+        if (elColApp) elColApp.innerText = formatarBRL(valorApp);
         if (!elSpan || !elInput) return;
 
         const raw = elInput.value.trim();
@@ -797,7 +927,9 @@
 
     function resetarCamposNaTela() {
         document.getElementById('input-desc-extras').value = "";
-        ['esp-extras', 'esp-folgas', 'esp-noturno', 'esp-dsr', 'esp-dia05'].forEach(id => {
+        document.getElementById('input-vale-holerite').value = "";
+        document.getElementById('input-inss-holerite').value = "";
+        ['hol-sal-normal', 'hol-he-50', 'hol-ad-noturno', 'hol-arred-prov', 'hol-inss', 'hol-confed', 'hol-arred-desc', 'hol-adiant', 'hol-outros-desc', 'esp-extras', 'esp-folgas', 'esp-noturno', 'esp-dsr', 'esp-dia05'].forEach(id => {
             const el = document.getElementById(id);
             if (el) el.value = "";
         });
@@ -1035,8 +1167,9 @@
         if(cards.length === 0) return;
 
         const cfgEscala = obterConfigEscala();
-        const SALARIO_BASE = parseMoedaInput(document.getElementById('pref-salario').value) || 3143.00;
-        const VALE = SALARIO_BASE * 0.40;
+        const SALARIO_BASE = parseMoedaInput(document.getElementById('pref-salario').value) || parseFloat(SALARIO_PADRAO_HOLERITE);
+        const rawVale = document.getElementById('input-vale-holerite').value.trim();
+        const VALE = rawVale !== "" ? parseMoedaInput(rawVale) : (SALARIO_BASE * 0.40);
         const HORA_NORM = SALARIO_BASE / cfgEscala.divisor;
         const AD_NOT_HORA = HORA_NORM * 0.20;
         const percFolga = (parseFloat(document.getElementById('pref-perc-folga').value) || 100) / 100;
@@ -1242,15 +1375,16 @@
         let dsrArred = Math.round(dsr * 100) / 100;
         let brutoBase = SALARIO_BASE + gExArred + gFolgaFerArred + gNotArred + dsrArred;
 
-        let inssVal = calcularImpostos(brutoBase, parseInt(document.getElementById('pref-filhos').value) || 0).inss;
-        if (Math.abs(inssVal - 298.95) < 30 && diasTrab === 0) inssVal = 298.95;
+        const rawInssHolerite = document.getElementById('input-inss-holerite').value.trim();
+        let inssCalculado = calcularImpostos(brutoBase, parseInt(document.getElementById('pref-filhos').value) || 0).inss;
+        if (Math.abs(inssCalculado - 298.95) < 30 && diasTrab === 0) inssCalculado = 298.95;
+        let inssVal = rawInssHolerite !== "" ? parseMoedaInput(rawInssHolerite) : inssCalculado;
 
         let irrfVal = calcularImpostos(brutoBase, parseInt(document.getElementById('pref-filhos').value) || 0).irrf;
         let descExtras = parseMoedaInput(document.getElementById('input-desc-extras').value);
         let comissao = totalDinheiro * 0.03;
 
         document.getElementById('resumo-salario-base').value = formatarBRL(SALARIO_BASE);
-        document.getElementById('resumo-vale').value = formatarBRL(VALE);
         document.getElementById('resumo-vale-principal').value = formatarBRL(VALE);
         document.getElementById('total-dias-trab').value = diasTrab + " dias";
         document.getElementById('resumo-horas-banco').value = minutesParaTexto(totalMinExtras);
@@ -1259,20 +1393,44 @@
         document.getElementById('resumo-dsr').value = formatarBRL(dsrArred);
         document.getElementById('resumo-adicional-noturno').value = formatarBRL(gNotArred);
         document.getElementById('resumo-comissao-3porcento').value = formatarBRL(comissao);
-        document.getElementById('resumo-inss').value = formatarBRL(inssVal);
         document.getElementById('resumo-irrf').value = formatarBRL(irrfVal);
 
-        let liquidoDia05 = brutoBase - VALE - inssVal - irrfVal - descExtras;
-        let totalFinal = brutoBase + comissao;
+        let totalDescontos = VALE + inssVal + irrfVal + descExtras;
+        let liquidoDia05 = brutoBase - totalDescontos;
+        let totalFinal = liquidoDia05 + comissao;
 
         document.getElementById('txt-receber-dia-05').value = formatarBRL(liquidoDia05);
         document.getElementById('txt-total-final').innerText = formatarBRL(totalFinal);
+        document.getElementById('txt-total-proventos-apurado').innerText = formatarBRL(brutoBase);
+        document.getElementById('txt-total-descontos-apurado').innerText = formatarBRL(totalDescontos);
 
-        atualizarLinhaDiferenca('diff-extras', gExArred, 'esp-extras');
-        atualizarLinhaDiferenca('diff-folgas', gFolgaFerArred, 'esp-folgas');
-        atualizarLinhaDiferenca('diff-noturno', gNotArred, 'esp-noturno');
-        atualizarLinhaDiferenca('diff-dsr', dsrArred, 'esp-dsr');
-        atualizarLinhaDiferenca('diff-dia05', liquidoDia05, 'esp-dia05');
+        const holSalNormal = parseMoedaInput(document.getElementById('hol-sal-normal').value);
+        const holHe50 = parseMoedaInput(document.getElementById('hol-he-50').value);
+        const holAdNoturno = parseMoedaInput(document.getElementById('hol-ad-noturno').value);
+        const holArredProv = parseMoedaInput(document.getElementById('hol-arred-prov').value);
+        const holInss = parseMoedaInput(document.getElementById('hol-inss').value);
+        const holConfed = parseMoedaInput(document.getElementById('hol-confed').value);
+        const holArredDesc = parseMoedaInput(document.getElementById('hol-arred-desc').value);
+        const holAdiant = parseMoedaInput(document.getElementById('hol-adiant').value);
+        const holOutrosDesc = parseMoedaInput(document.getElementById('hol-outros-desc').value);
+
+        const holTotalProv = holSalNormal + holHe50 + holAdNoturno + holArredProv;
+        const holTotalDesc = holInss + holConfed + holArredDesc + holAdiant + holOutrosDesc;
+        const holLiquido = holTotalProv - holTotalDesc;
+        const holDiffLiquido = liquidoDia05 - holLiquido;
+
+        document.getElementById('hol-total-proventos').innerText = formatarBRL(holTotalProv);
+        document.getElementById('hol-total-descontos').innerText = formatarBRL(holTotalDesc);
+        document.getElementById('hol-liquido-recibo').innerText = formatarBRL(holLiquido);
+        const elHolDiff = document.getElementById('hol-diff-liquido');
+        elHolDiff.innerText = (holDiffLiquido > 0 ? "+ " : "") + formatarBRL(holDiffLiquido);
+        elHolDiff.className = Math.abs(holDiffLiquido) < 0.02 ? "diff-ok" : "diff-alerta";
+
+        atualizarLinhaDiferenca('diff-extras', 'app-col-extras', gExArred, 'esp-extras');
+        atualizarLinhaDiferenca('diff-folgas', 'app-col-folgas', gFolgaFerArred, 'esp-folgas');
+        atualizarLinhaDiferenca('diff-noturno', 'app-col-noturno', gNotArred, 'esp-noturno');
+        atualizarLinhaDiferenca('diff-dsr', 'app-col-dsr', dsrArred, 'esp-dsr');
+        atualizarLinhaDiferenca('diff-dia05', 'app-col-dia05', liquidoDia05, 'esp-dia05');
     }
 
     function propagarSalarioParaMesesFuturos(anoAtual, mesAtualNome, novoSalarioStr) {
@@ -1317,19 +1475,32 @@
         timeoutSalvar = setTimeout(() => {
             const mesAtual = document.getElementById('sel-mes').value;
             const anoAtual = obterAnoSelecionado();
-            const salarioStr = document.getElementById('pref-salario').value.trim() || "3143.00";
+            const salarioStr = document.getElementById('pref-salario').value.trim() || SALARIO_PADRAO_HOLERITE;
             const marcouProprio = salarioEhProprioDoMesAtual;
 
             let dados = {
                 nome: usuarioNomeAtivo,
                 chapa: usuarioChapaAtivo,
                 ano: anoAtual,
+                valeHolerite: document.getElementById('input-vale-holerite').value,
+                inssHolerite: document.getElementById('input-inss-holerite').value,
                 descExtras: document.getElementById('input-desc-extras').value,
                 filhos: document.getElementById('pref-filhos').value,
                 tipoEscala: document.getElementById('pref-escala').value,
                 salarioBase: salarioStr,
                 salarioProprio: marcouProprio,
                 percFolga: document.getElementById('pref-perc-folga').value,
+                itensHolerite: {
+                    salNormal: document.getElementById('hol-sal-normal').value,
+                    he50: document.getElementById('hol-he-50').value,
+                    adNoturno: document.getElementById('hol-ad-noturno').value,
+                    arredProv: document.getElementById('hol-arred-prov').value,
+                    inss: document.getElementById('hol-inss').value,
+                    confed: document.getElementById('hol-confed').value,
+                    arredDesc: document.getElementById('hol-arred-desc').value,
+                    adiant: document.getElementById('hol-adiant').value,
+                    outrosDesc: document.getElementById('hol-outros-desc').value
+                },
                 espelho: {
                     extras: document.getElementById('esp-extras').value,
                     folgas: document.getElementById('esp-folgas').value,
@@ -1367,7 +1538,7 @@
     }
 
     function buscarSalarioHerdadoDosMesesAnteriores(anoAtual, mesAtualNome, callback) {
-        if (!db) { callback("3143.00"); return; }
+        if (!db) { callback(SALARIO_PADRAO_HOLERITE); return; }
         let idx = (MAPEAMENTO_MESES[mesAtualNome] ?? 0) - 1;
         let anoBusca = anoAtual;
 
@@ -1377,7 +1548,7 @@
                     anoBusca--;
                     idx = 11;
                 } else {
-                    callback("3143.00");
+                    callback(SALARIO_PADRAO_HOLERITE);
                     return;
                 }
             }
@@ -1429,8 +1600,10 @@
             try {
                 if (doc.exists) {
                     let d = doc.data() || {};
+                    document.getElementById('input-vale-holerite').value = d.valeHolerite || "";
+                    document.getElementById('input-inss-holerite').value = d.inssHolerite || "";
                     document.getElementById('input-desc-extras').value = d.descExtras || "";
-                    document.getElementById('pref-filhos').value = d.filhos || "0";
+                    document.getElementById('pref-filhos').value = d.filhos !== undefined ? d.filhos : "1";
                     const mapaLegadoEscala = {
                         "6x1": "6x1_720",
                         "5x2_840": "5x2_42h_824",
@@ -1440,6 +1613,18 @@
                     const escalaSalva = mapaLegadoEscala[d.tipoEscala] || d.tipoEscala || "6x1_720";
                     document.getElementById('pref-escala').value = escalaSalva;
                     document.getElementById('pref-perc-folga').value = d.percFolga || "100";
+
+                    if (d.itensHolerite) {
+                        document.getElementById('hol-sal-normal').value = d.itensHolerite.salNormal || "";
+                        document.getElementById('hol-he-50').value = d.itensHolerite.he50 || "";
+                        document.getElementById('hol-ad-noturno').value = d.itensHolerite.adNoturno || "";
+                        document.getElementById('hol-arred-prov').value = d.itensHolerite.arredProv || "";
+                        document.getElementById('hol-inss').value = d.itensHolerite.inss || "";
+                        document.getElementById('hol-confed').value = d.itensHolerite.confed || "";
+                        document.getElementById('hol-arred-desc').value = d.itensHolerite.arredDesc || "";
+                        document.getElementById('hol-adiant').value = d.itensHolerite.adiant || "";
+                        document.getElementById('hol-outros-desc').value = d.itensHolerite.outrosDesc || "";
+                    }
 
                     if (d.espelho) {
                         document.getElementById('esp-extras').value = d.espelho.extras || "";
